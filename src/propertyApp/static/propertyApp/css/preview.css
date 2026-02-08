@@ -1,0 +1,356 @@
+.preview-container{
+    width: 100%;
+    position: fixed;
+    padding-top: 15px;
+}
+.preview-container-sub{
+    width: 90%;
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+    padding-left: 20px;
+}
+
+.block-that-modifies{
+    width: 310px;
+    height: 550px;
+    border: solid 1px black;
+    
+    display: flex;
+    justify-content: flex-start;
+    padding-top: 10px;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.block-that-modifies section{
+    width: 100%;
+}
+
+
+/* Les block de couleurs */
+.couleurs{
+    width: 100%;
+    /* border: solid 1px black; */
+}
+
+
+.couleurs p{
+    margin-bottom: 5px;
+}
+
+.couleurs div{
+    display: flex; 
+    margin-bottom: 15px;
+    gap: 5px; 
+    background-color: #818080;
+    height: 30px;
+    padding: 5px;
+    border: solid 1px black;
+    cursor: pointer;
+}
+
+.couleurs div:hover{
+    cursor: pointer;
+}
+
+
+.couleurs div span{
+    width: 20px;
+    height: 20px;
+    border: solid 1px black;
+}
+
+.couleur-1{
+    background-color: red;
+}
+.couleur-2{
+    background-color: blue;
+}
+
+.couleur-3{
+    background-color: green;
+}
+
+.couleur-4{
+    background-color: yellow;
+}
+
+.couleur-5{
+    background-color: violet;
+}
+
+.couleur-6{
+    background-color: indigo;
+}
+
+.couleur-7{
+    background-color:orange;
+}
+
+.couleur-8{
+    background-color: orangered;
+}
+
+.couleur-9{
+    background-color: aqua;
+}
+
+.couleur-10{
+    background-color: white;
+}
+
+.couleur-11{
+    background-color: black;
+}
+
+.double-btns{
+    /* background-color: red; */
+    display: flex;
+    justify-content: space-between;
+    /* padding: 0 10px; */
+}
+
+.buttons{
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    font-size: 14px;
+
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 4px;
+    text-decoration: none;
+
+    width: max-content;
+    
+    gap: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row-reverse;
+    background-color: #0b6bA6;
+}
+
+.buttons:hover, #capture-btn{
+    padding: 6px 16px;
+    color: #0b6ba5;
+    background-color: #fff;
+    border: solid 2px #0b6ba5;
+
+    svg{
+        fill: #0b6ba5;
+    }
+}
+
+
+/* Le button vers la page d'accueil */
+.index-link-block{
+    margin-top: 70px;
+    padding-left: 10px;
+}
+
+/* block-rendering-changes */
+.block-rendering-changes{
+    width: 920px;
+    height: 555px;
+
+    display: flex;
+    justify-content: center;
+}
+
+
+
+.infos{
+    width: 380px;
+    height: 100%;
+    position: relative;
+    background-color: #0b6ba5;
+
+}
+
+.statut-block{
+    position: absolute;
+    top: 0;
+    right: 0;
+
+    border-right : 170px solid #fff;
+    border-bottom : 150px solid  transparent;
+    border-left: 0 solid transparent;
+}
+
+.statut-text{
+    float: right;
+    position: absolute;
+    top: 2%;
+    right: 1%;
+
+    font-weight: 600;
+    padding-left: 50px;
+    padding-bottom: 100px;
+    padding-right: 30px;
+    
+    font-size: 1.3em;
+    /* transform: rotate(39deg); */
+}
+
+
+.infos-text{ 
+    padding-left: 15px; 
+    color: #fff;
+}
+
+.infos-text h2{
+    margin-top: 30px;
+    width: 200px;
+}
+
+#info-prix{
+    height: 35px; 
+    padding: 10px; 
+    margin: 10px 0 20px;  
+    width: 235px;
+
+    background-color: #fff; 
+    box-shadow: 0 5px 5px rgb(0, 0, 0);
+    position: sticky;
+    z-index: 1;
+}
+
+
+.infos-text section h4{
+    font-size: 1.3em;
+    line-height: 35px;
+}
+
+
+.infos-text section span{
+    padding-left: 10px;
+    color: #dbdfe7;
+}
+
+/* .infos-text section:nth-child(8) span::-webkit-scrollbar-corner{
+    background-color: #0b6ba5;
+} */
+
+
+/* Les images */
+.images{
+    height: 100%;
+    width: 600px;
+    display: grid;
+    justify-content: center;
+    grid-template-columns: repeat(2, 265px);
+    grid-template-rows: repeat(2, 265px);
+    gap: 8px 10px;
+    padding: 10px 0;
+}
+
+.image{
+    border: 2px solid black;
+    border-radius: 10px;
+    width: 265px;
+    height: 265px;
+}
+
+.image img{
+    border-radius: 10px;
+    width: 100%;
+    height: 100%;
+}
+
+
+
+
+
+/* Notes, ce sont des dimmensions pour le A5 */
+
+/* Le css lors de l'impression */
+/* @media print{
+    /* @page {
+        size: A4 landscape; 
+        margin: 20mm;
+         
+    } /
+
+    .preview-container{
+        width: 100%;
+        position: relative;
+        padding-top: 0;
+    }
+    
+    .preview-container-sub{
+        position: relative;
+    }
+
+    /* C'est à partir d'ici qu'il faut modifier /
+    .block-rendering-changes{
+        position: absolute;
+        top: 8px;
+        left: 18px;
+        height: 98vh;
+    }
+
+    .container, .block-that-modifies, .second-container .header{
+        display: none;
+    }
+
+
+    .images{
+        height: 98vh;
+        /* background-color: red; /
+        /* gap: 3vh; /
+    }
+
+    .image{
+        height: 47vh;
+    }
+
+    .image3, .image4{
+        margin-top: 6.5vh;
+    }
+    /* body *{
+        visibility: hidden;
+    } /
+
+    
+    .block-rendering-changes, .block-rendering-changes *{
+        visibility: visible;
+    }
+
+} */
+
+
+@media print{
+    @page {
+        size: A4 landscape; 
+        margin: 20mm;     
+    } 
+
+    body, body *{
+        visibility: hidden;
+    }
+
+    .block-rendering-changes, .block-rendering-changes *{
+        visibility: visible;
+    }
+
+    .block-rendering-changes{
+        position: absolute;
+        top: 5%;
+        left: 2%;
+        height: 75vh;
+        /* width: 100%; */
+        transform: scale(1.21); /* Zoom à 121% */
+    }
+
+    .image{
+        height: 36vh;
+    }
+
+    .image3, .image4{
+        margin-top: 3.5vh;
+    }
+}
+
+ 

@@ -1,0 +1,350 @@
+{% extends 'propertyApp/Home.html' %}
+{% load static %}
+
+{% block title %} Nouveau Contrat {% endblock %}
+
+{% block cards %} {% endblock %}
+{% block searchProperty %} {% endblock %}
+{% block loader %} {% endblock %}
+
+{% block css %} 
+    <style>
+        .contrat_container{
+            width: 90%;
+            height: 90vh;
+            position: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .contrat_container_sub{
+            width: 90%;
+            width: 650px;
+            padding: 20px;
+            min-height: 370px;
+            border-radius: 10px;
+            background-color: #fff;
+            border: 1px solid #ccc;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.9);
+        }
+
+        form{
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 15%;
+            /* justify-content: space-between; */
+        }
+
+        form .contrat_container_sub_content{
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        /* form{
+            outline: solid;
+        } */
+
+        .div_container{
+            display: flex;
+            gap: 30px;
+        }
+        
+
+        section{
+            width: 300px;
+        }
+
+        /* .div_container section{
+            outline: solid;
+        } */
+
+        /* .div_container.property_and_client section{
+            display: flex;
+            flex-direction: column;
+        } */
+
+        input[type="text"], input[type='date'], select, input[type=file]{
+            width: 285px;
+            height: 35px;
+            border: none;
+            font-size: 1.1rem;
+
+                
+            border-top-left-radius: 3px;
+            border-top-right-radius: 3px;
+            /* border-radius: 3px; */
+        }
+        
+        input[type="text"], input[type='date'], select{
+            border-bottom: 1px solid grey;
+            box-shadow: 0 0 1px rgba(128, 128, 128, 0.6);  
+            padding: 0 10px; 
+            outline: none;
+        }
+        
+        input[type="text"]:focus, input[type='date']:focus, select:focus{
+            border-bottom: solid 2px #0b6ba5;
+        }
+
+        select{
+            background-color: #fff;
+        }
+
+        label{
+            font-size: 1.2em;
+            line-height: 30px;
+        }
+
+        #id_mode_payement_choice section, #id_payement_date_type section{
+            /* outline: solid; */
+            padding-left: 30px;
+        }
+
+        input[type="radio"]{
+            cursor: pointer;
+        }
+
+
+        /* section_container__deadline_or_fixed_date */
+        .section_container__deadline_or_fixed_date.hide{
+            z-index: 0;
+            opacity: 0;
+            transition: all 0.3s ease-in-out;
+        }
+
+
+        section.btn_container{
+            align-self: flex-end;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        section.btn_container button{
+            height: 35px;
+            width: 100px;
+            border: none;
+            color: #fff;
+            outline: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.1em;
+            border-radius: 3px;
+            background-color: #0b6ba5;
+        }
+    </style>
+{% endblock %}
+
+{% block header %}
+    <div class="text-accueil">
+        <h1>Nouveau Contrat</h1>
+        <p>Finaliser le contrat</p>
+    </div>
+{% endblock %}
+
+{% block content %}
+    <div class="contrat_container">
+        <div class="contrat_container_sub">
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+    
+                <div class="contrat_container_sub_content">
+                    <!-- La propriété et le client -->
+                    <div class="div_container property_and_client">
+                        <!-- Propriété -->
+                        <section>
+                            <label for="property">Propriété</label>
+                            <input type="text" name="property" id="property" value="{{ contrat.property }}" readonly disabled>
+                        </section>
+    
+    
+                        <!-- Client -->
+                        <section>
+                            <label for="client">Client</label> 
+                            <input type="text" name="client" id="client" value="{{ contrat.client }}" readonly disabled>
+                        </section>
+    
+    
+                        <!-- Contrat_type : je mets juste pour les tests -->
+                        <!-- <section>
+                            <label for="contrat">contrat</label>
+                            <input type="text" name="contrat" id="contrat" value="{{ contrat.contrat_type }}" readonly disabled>
+                        </section> -->
+                    </div>
+                
+    
+                    {% if contrat.contrat_type == 'bail' %}
+                        <!-- Les modes de payement & le type de date de payement (fixe ou avant échéance) -->
+                        <div class="div_container">
+                            <div>
+                                <p>Mode de paiement</p>
+                                <section id="id_mode_payement_choice">
+                                    <section>
+                                        <input type="radio" name="mode_payement_choice" value="cash" required id="id_mode_payement_choice_0">
+                                        <label for="id_mode_payement_choice_0">Espèces</label>                
+                                    </section>
+                                    
+                                    <section>
+                                            <input type="radio" name="mode_payement_choice" value="check" required id="id_mode_payement_choice_1">
+                                            <label for="id_mode_payement_choice_1">Chèque</label>
+                                    </section>
+                                    
+                                    <section>
+                                        <input type="radio" name="mode_payement_choice" value="virement" required id="id_mode_payement_choice_2">
+                                        <label for="id_mode_payement_choice_2">Virement bancaire</label>
+                                    </section>
+                                </section>
+                            </div>
+    
+    
+                            <!-- type de date de payement -->
+                            <div>
+                                <p>Type de date de paiement </p>
+                                <section id="id_payement_date_type">
+                                    <section>
+                                        <input type="radio" name="payement_date_type" value="fixed_date" required id="id_payement_date_type_0">
+                                        <label for="id_payement_date_type_0">Paiement à date fixe</label>
+                                    </section>
+    
+                                    
+                                    <section>
+                                        <input type="radio" name="payement_date_type" value="before_deadline" required id="id_payement_date_type_1">
+                                        <label for="id_payement_date_type_1">Paiement avant échéance</label>
+                                    </section>
+                                <section>
+                            </div>
+                        </div>
+                    {% else %}
+                        <div class="div_container">
+                            <!-- Mode de payement -->
+                            <section>
+                                <label for="id_mode_payement_choice">Mode de payement</label> 
+                                <select name="mode_payement_choice" id="id_mode_payement_choice">
+                                    <option disabled value="" selected>---------</option>
+                                    <option value="cash">Espèces</option>
+                                    <option value="cheque">Chèque</option>
+                                    <option value="virement">Virement bancaire</option>
+                                </select>
+                            </section>
+    
+                            <!-- contrat -->
+                            <section>
+                                <label for="contrat">Contrat</label>
+                                <input type="file" name="contrat" id="contrat" accept=".pdf,.doc,.docx, .jpg, .jpeg, .avif, .png" multiple>
+                            </section>
+                        </div>
+                    {% endif %}
+    
+    
+    
+                    <!-- Les dates -->
+                    <div class="div_container">
+                        {% if contrat.contrat_type == 'bail' %}
+                            <!-- Date de début -->
+                            <section>
+                                <label for="id_start_date">Date de début de location</label> 
+                                {{ form.start_date }}
+                            </section>
+    
+                            <!-- Date de fin -->
+                            <section>
+                                <label for="id_end_date">Date de fin de location</label> 
+                                {{ form.end_date }}
+                            </section>
+                        {% else %}
+                            <!-- purchase_date -->
+                            <section>
+                                <label for="id_purchase_date">Date d'achat de la propriété</label> 
+                                {{ form.purchase_date }}
+                            </section>
+    
+    
+                            <!-- Date d'aquisition de la propriété -->
+                            <section>
+                                <label for="id_fixed_or_deadline_or_aquisition_date">Date d'aquisition de la propriété</label> 
+                                {{ form.fixed_or_deadline_or_aquisition_date }}
+                                
+
+                                {% for error in form.fixed_or_deadline_or_aquisition_date.errors %}
+                                    <span style="font-size: 15px; color: red;">{{error}}</span>
+                                {% endfor %}
+                            </section>
+                        {% endif %}
+                    </div>
+    
+                    {% if contrat.contrat_type == 'bail' %}
+                        <div class="div_container">
+                            <!-- La date d'échance ou d'aquisition de la propriété selon le clique de l'utilisateur -->
+                            <section class="section_container__deadline_or_fixed_date hide">
+                                <div>
+                                    <label class="fixed_or_deadline_date_label hide" for="id_fixed_or_deadline_or_aquisition_date">Date d'échéance</label> <br>
+                                </div>
+
+                                {{ form.fixed_or_deadline_or_aquisition_date }}
+                            </section>
+
+                            <!-- contrat -->
+                            <section>
+                                <label for="contrat">Contrat</label>
+                                <input type="file" name="contrat" id="contrat" accept=".pdf,.doc,.docx, .jpg, .jpeg, .avif, .png" multiple>
+                            </section>
+                        </div>
+                    {% endif %}
+
+                    <div class="div_container">
+                        <section>
+                            <!-- {% if form.errors %}
+                                <div class="error">
+                                    <p>Veuillez corriger les erreurs suivantes :</p>
+                                    <ul>
+                                        {% for field in form %}
+                                            {% for error in field.errors %}
+                                                <li>{{ error }} </li>
+                                            {% endfor %}
+                                        {% endfor %}
+
+                                        
+                                    </ul>
+                                </div>
+                            {% endif %} -->
+                        </section>
+        
+                        <section class="btn_container">
+                            <button type="submit">Valider</button>
+                        </section>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+{% endblock %}
+
+{% block js %}
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const section = document.querySelector('.section_container__deadline_or_fixed_date');
+            const label = section.querySelector('.fixed_or_deadline_date_label');
+            const radios = document.getElementsByName('payement_date_type');
+
+            radios.forEach(radio => {
+                radio.addEventListener('change', function() {
+                    if (this.checked) {
+                        // Affiche la section et le label
+                        section.classList.remove('hide');
+                        label.classList.remove('hide');
+                        // Change le texte du label selon le choix
+                        if (this.value === 'fixed_date') {
+                            label.textContent = "Date du payement";
+                        } else if (this.value === 'before_deadline') {
+                            label.textContent = "Date de l'échéance";
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+{% endblock %}
+
+

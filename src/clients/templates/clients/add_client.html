@@ -1,0 +1,198 @@
+{% extends 'propertyApp/Home.html' %}
+{% load static %}
+
+{% block title %} Nouveau client {% endblock %}
+
+{% block header %}
+    <div class="text-accueil">
+        <h1>Nouveau un locataire</h1>
+        <p>Ajouter un locataire</p>
+    </div>
+{% endblock %}
+
+
+{% block special_btn %}
+    <a href="{% url 'propertyApp:Home'%}" class="add-new-home-btn">Page d'Accueil</a>
+{% endblock %}
+
+
+{% block searchProperty %}{% endblock %}
+
+{% block cards %}{% endblock %}
+
+{% block loader %} {% endblock %}
+
+{% block nothing_is_available %}{% endblock %}
+
+{% block css %} 
+    <link rel="stylesheet" href="{% static 'propertyApp/css/font.css' %}"> 
+    <link rel="stylesheet" href="{% static 'clients/css/add_client.css' %}">
+{% endblock %}
+
+
+{% block content %}
+    <div class="container-form" style="display: flex; height: 100%; width: 100%;">
+        <!-- Les messages -->
+        {% for message in messages %}
+            <div style="padding: 50px; width: 100%; background-color: #efe; margin-bottom: 30px;">
+                <p style="font-size: 1.2rem;">
+                    {{ message }}
+                </p>
+            </div>
+        {% endfor %}
+
+        <!-- Le formulaire -->
+        <form method="post" enctype="multipart/form-data">
+            <div class="form">
+                <div class="form-content">
+                    <section>
+                        <!-- Full name  ||  Nationalité || Genre -->
+                        <div class="form__section" style="display: flex;">
+                            <!-- Le full name -->
+                            <div>
+                                <label for="id_full_name">Nom (s) et prénom (s)</label><br>
+                                {{ form.full_name }} 
+                            </div>
+    
+                            <!-- La nationalité -->
+                            <div>
+                                <label for="id_nationality">Nationalité</label><br>
+                                {{ form.nationality }} 
+                            </div>
+
+                            <!-- Le genre -->
+                            <div>
+                                <label for="id_gender">Genre</label><br>
+                                {{ form.gender }} 
+                            </div>
+                        </div>
+
+
+                        <!-- Statut social  ||  Nationalité || Genre -->
+                        <div class="form__section" style="display: flex;">
+                            <!-- Le Statut social -->
+                            <div>
+                                <label for="id_marital_status">Statut social</label><br>
+                                {{ form.marital_status }} 
+                            </div>
+    
+                            <!-- Le nombre d'enfants -->
+                            <div>
+                                <label for="id_children">Nombre d'enfants</label><br>
+                                {{ form.children }} 
+                            </div>
+
+                            <!-- Le Job -->
+                            <div>
+                                <label for="id_job">Job</label><br>
+                                {{ form.job }} 
+                            </div>
+                        </div>
+
+                        <!-- Statut client  ||  Téléphone || Contract -->
+                        <div class="form__section" style="display: flex;">
+                            <!-- Le Statut du client -->
+                            <div>
+                                <label for="id_client_status">Statut Client</label><br>
+                                {{ form.client_status }} 
+                            </div>
+    
+                            <!-- Le Numéro de téléphone -->
+                            <div>
+                                <label for="id_tel">Téléphone</label><br>
+                                {{ form.tel }} 
+                            </div>
+
+                            <!-- Le Contract -->
+                            <div>
+                                <label for="id_contract_image">Contract</label><br>
+                                {{ form.contract_image }} 
+                            </div>
+                        </div>
+
+
+                        <!-- Date d'achat de la propriété  ||  Date de début de la location || Date de fin de la location -->
+                        <div class="form__section" style="display: flex;">
+                            <!-- La Date d'achat de la propriété -->
+                            <!-- <div>
+                                <label for="id_purchase_date">Date d'achat de la propriété</label><br>
+                                {{ form.purchase_date }} 
+
+                                {% for error in form.purchase_date.errors %}
+                                    <span style="font-size: 15px; color: red;">{{error}}</span>
+                                {% endfor %}
+                            </div> -->
+    
+                            <!-- La Date de début de la location -->
+                            <!-- <div>
+                                <label for="id_start_date">Date de début de la location</label><br>
+                                {{ form.start_date }} 
+
+                                {% for error in form.start_date.errors %}
+                                    <span style="font-size: 15px; color: red;">{{error}}</span>
+                                {% endfor %}
+                            </div> -->
+
+                            <!-- Lea Date de fin de la location -->
+                            <!-- <div>
+                                <label for="id_end_date">Date de fin de la location</label><br>
+                                {{ form.end_date }} 
+
+                                {% for error in form.end_date.errors %}
+                                    <span style="font-size: 15px; color: red;">{{error}}</span>
+                                {% endfor %}
+                            </div> -->
+                        </div>
+                    </section>
+
+                    <!-- Image -->
+                    <section>
+                        <div class="form__section">
+                            <div>
+                                <label for="id_image">Insérer votre profil</label><br>
+                            
+                                <div class="insertion" id="insert_1">
+                                    
+                                    <img src="{% static 'clients/images/empty.png' %}" alt="" id="profile-pic">
+                                    <input required type="file" name="client_picture" accept="image/*" id="id_client_picture">
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+
+                    {% for error in field.errors %}
+                        <small style="color: rgb(220 38 38)">{{error}}</small>
+                    {% endfor %}
+                </div>
+
+                <!-- Les boutons -->
+                {% csrf_token %}
+                <div class="btns">
+                    <button class="main_content__create_btn save">sauvegarder</button>
+                    <button class="main_content__create_btn">sauvegarder et ajouter un autre utilisateur</button>
+                    <a href="{% url 'propertyApp:Home' %}"  class="main_content__create_btn">Annuler</a>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        let inputFile = document.querySelector("#id_client_picture");
+        let profilePic = document.getElementById("profile-pic");
+
+        inputFile.onchange = function(){
+            profilePic.src = URL.createObjectURL(inputFile.files[0])
+            document.querySelector('#insert_1').style.border = 'solid 2px black'
+        }
+    </script>
+{% endblock %}
+
+
+<!-- Ça marche, mais, hélas, ça m'aide pas avec le design que je veux -->
+<!-- {% for field in form %}
+    <div style="display: flex; flex-direction: column; width: 300px; height: 50px;">
+        <label for="">{{ field.label }}</label>
+        {{ field }}
+    </div>
+{% endfor %} -->

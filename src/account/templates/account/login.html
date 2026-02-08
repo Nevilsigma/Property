@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion</title>
+    <link rel="stylesheet" href="{% static 'account/css/login.css' %}"> 
+    <link rel="shortcut icon" href="{% static 'propertyApp/images/property_favicon.png' %}" type="image/favicon">
+    <script defer src="{% static 'account/js/login.js' %}"></script>    
+</head>
+<body>
+    <main>
+        <h1>Connexion</h1>
+    
+        {% for message in messages %}
+            <p style="color: white; font-weight: 900; background-color: #0b6ba5; padding: 5px 0;">{{message}}</p>
+        {% endfor %}
+    
+        <form action="" method="post">
+            <div class="container-input">
+                <input style="color: #fff;" type="text" name="username" id="username" placeholder="Nom d'utilisateur">
+            </div>
+    
+            <div class="container-input">
+                <input style="color: #fff;" type="password" name="password" id="password" placeholder="Mot de passe">
+                <img class="eyes eye_1" src="{% static 'account/images/visibility_off.svg' %}" alt="">
+                <img class="eyes eye_2" src="{% static 'account/images/visibility.svg' %}" alt="">
+            </div>
+    
+
+            <div class="forget-password">
+                <a href="{% url 'account:reset_password' %}">Mot de passe oublié</a>
+            </div>
+            {% csrf_token %}
+            <button>Connectez-vous</button>
+        </form>
+    </main>
+</body>
+</html>

@@ -1,0 +1,342 @@
+{% extends 'propertyApp/Home.html' %}
+{% load static %}
+
+{% block title %} Notifications {% endblock %}
+
+{% block cards %} {% endblock %}
+{% block searchProperty %} {% endblock %}
+{% block loader %} {% endblock %}
+
+{% block css %} 
+    <link rel="stylesheet" href="{% static 'propertyApp/css/notifications.css' %}">
+{% endblock %}
+
+{% block js %} 
+    <!-- Le script qui permet de supprimer plusieurs notifs d'un coup !! -->
+    <script>
+        // Je sélectionne le checkbox "select_all"
+        const selectAll = document.getElementById('select_all');
+
+        // Je sélectionne l'icone qui ouvre le modal de suppression multiple
+        const deleteAllIcon = document.querySelector('.icones_for_all_notifs');
+        const deleteAllSvg = document.getElementById('delete_all_svg');
+
+        // Je sélectionne le modal qui contient le bouton de suppression multiple et la zone sombre
+        const modal_del_multi_notif = document.querySelector('.modal_del_multi_notif');
+        const zone_sombre = document.querySelector('.zone_sombre');        
+
+        // Je sélectionne tous les checkboxes des notifications
+        const checkboxes = document.querySelectorAll('input[name="checkbox"]');
+        const btn_cancel_multiple_notifications = document.querySelector('.btn_cancel_multiple_notifications');
+
+        console.log(btn_cancel_multiple_notifications)
+
+
+        selectAll.addEventListener('change', function() {
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = selectAll.checked; 
+                deleteAllIcon.classList.toggle('hide', !selectAll.checked);
+
+                deleteAllSvg.addEventListener('click', function() {
+                    modal_del_multi_notif.classList.toggle('hide', !selectAll.checked);
+                    zone_sombre.classList.toggle('hide', !selectAll.checked);
+                });
+                // modal_del_multi_notif.classList.toggle('hide', !selectAll.checked);
+                // zone_sombre.classList.toggle('hide', !selectAll.checked);
+            });
+        });
+
+        // Check if all checkboxes are checked
+        checkboxes.forEach(checkbox => {
+
+            checkbox.addEventListener('change', function() {
+                if (!this.checked) {
+                    selectAll.checked = false;
+
+                    deleteAllIcon.classList.toggle('hide', !selectAll.checked);
+
+                    deleteAllSvg.addEventListener('click', function() {
+                        modal_del_multi_notif.classList.toggle('hide', !selectAll.checked);
+                        zone_sombre.classList.toggle('hide', !selectAll.checked);
+                    });
+                } 
+                else if (Array.from(checkboxes).every(checkbox => checkbox.checked)) {
+                    selectAll.checked = true;
+                 
+                    deleteAllIcon.classList.toggle('hide', !selectAll.checked);
+                    deleteAllSvg.addEventListener('click', function() {
+                        modal_del_multi_notif.classList.toggle('hide', !selectAll.checked);
+                        zone_sombre.classList.toggle('hide', !selectAll.checked);
+                    });
+                }
+
+                else{
+                    /*
+                        const delete_selected_svg = document.querySelector("#delete_selected_svg")
+                        deleteAllIcon.classList.toggle('hide', selectAll.checked)
+                        deleteAllSvg.style.display = "none"
+                        delete_selected_svg.addEventListener('click', function() {
+                            modal_del_multi_notif.classList.toggle('hide', selectAll.checked);
+                            zone_sombre.classList.toggle('hide', selectAll.checked);
+                        });
+                    */
+
+                    
+                }
+            });
+        });
+
+        function closeModalDelAll() {
+            modal_del_multi_notif.classList.add('hide');
+            zone_sombre.classList.add('hide');
+            selectAll.checked = false;
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = false;
+            });
+            deleteAllIcon.classList.toggle('hide', !selectAll.checked);
+
+        };
+        zone_sombre.addEventListener('click', closeModalDelAll)
+        btn_cancel_multiple_notifications.addEventListener('click', closeModalDelAll);
+        
+    </script>
+
+    <!-- Le script qui permet de supprimer une notification en particulier -->
+    <script>
+        const selectedOne = document.querySelectorAll('.selected-one')
+        const allSvg = document.querySelectorAll('.svg_container svg');
+        const btn_cancel_del_one_notif = document.querySelectorAll('.btn_cancel_del_one_notif');
+
+        allSvg.forEach(svg =>{
+            svg.addEventListener("click", function(){
+                const id = svg.id 
+
+                const del_one_notif_modal = document.querySelector('.' + id);
+                del_one_notif_modal.classList.toggle('hide');
+                zone_sombre.classList.toggle('hide');
+
+                
+                function closeModalDelOneNotif() {
+                    del_one_notif_modal.classList.add('hide');
+                    zone_sombre.classList.add('hide');
+                };
+                
+                zone_sombre.addEventListener('click', closeModalDelOneNotif)
+                btn_cancel_del_one_notif.forEach(btn_cancel => {
+                    btn_cancel.addEventListener('click', closeModalDelOneNotif);
+                });
+                // btn_cancel_del_not_user_notif.addEventListener('click', closeModalDelOneNotif);
+            })
+        })
+
+        // allSvg.forEach(svg => {
+        //     svg.addEventListener('click', function() {
+        //         const id = svg.id.split('-')[1];
+        //         const firstStarIcon = document.getElementById('is_not_favorite_fill-' + id);
+        //         const secondStarIcon = document.getElementById('is_favorite_fill-' + id);
+
+        //         firstStarIcon.classList.toggle('hide');
+        //         secondStarIcon.classList.toggle('hide');
+
+        //         // Envoi de la requête AJAX pour mettre à jour le statut de la notification
+        //         fetch(`/propertyApp/notification/${id}/toggle_favorite/`, {
+        //             method: 'POST',
+        //             headers: {
+        //                 'Content-Type': 'application/json',
+        //                 'X-CSRFToken': '{{ csrf_token }}'
+        //             },
+        //             body: JSON.stringify({ favorite: !firstStarIcon.classList.contains('hide') })
+        //         });
+        //     });
+        // });
+    </script>
+
+{% endblock %}
+
+
+
+{% block header %}
+    <div class="text-accueil">
+        <h1>Notifications</h1>
+        
+
+        {% if not notifications %}
+            <p>Vous n'avez aucune notification</p>
+        {% else %}
+                {% if selected_category == 'add' %}
+                    <p>Vous avez {{ notifications_number }} notifications d'Ajout</p>
+                {% elif selected_category == 'edit' %}
+                    <p>Vous avez {{ notifications_number }} notifications de Modification</p>
+                {% elif selected_category == 'delete' %}
+                    <p>Vous avez {{ notifications_number }} notifications de Suppression</p>
+                {% else %}
+                    <p>Vous avez {{ notifications_number }} notifications</p>
+                {% endif %}
+        {% endif %}
+    </div>
+{% endblock %}
+
+
+
+{% block content %}  
+    <section class="content-notifs">
+        <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 10px; margin-top: 30px;">
+            <!-- Checkbox : select all -->
+            <input type="checkbox" name="select_all" id="select_all">
+
+            
+            <div class="icones_for_all_notifs hide">   
+                <!-- Filtrer -->
+                <!-- <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="24px" fill="#0b6ba5"><path d="M120-240v-80h240v80H120Zm0-200v-80h480v80H120Zm0-200v-80h720v80H120Z"/></svg> -->
+                
+
+                <!-- Marquer comme lu -->
+                <!-- <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="24px" fill="#0b6ba5"><path d="m480-920 362 216q18 11 28 30t10 40v434q0 33-23.5 56.5T800-120H160q-33 0-56.5-23.5T80-200v-434q0-21 10-40t28-30l362-216Zm0 466 312-186-312-186-312 186 312 186Zm0 94L160-552v352h640v-352L480-360Zm0 160h320-640 320Z"/></svg> -->
+        
+                <!-- Supprimer les notifications -->
+                <svg id="delete_all_svg" xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px" fill="#0b6ba5"><path d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"/></svg>
+               
+                <svg style="display: none;" id="delete_selected_svg" xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px" fill="#0b6ba5"><path d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"/></svg>
+            </div>
+        </div>
+        
+        <section class="categories">
+            <a href="{% url 'propertyApp:Notifications' %}" class="{% if not selected_category %}active{% endif %}">Toutes</a>
+            <a href="{% url 'propertyApp:NotificationsByCategory' 'add' %}" class="{% if selected_category == 'add' %}active{% endif %}">Ajouts</a>
+            <a href="{% url 'propertyApp:NotificationsByCategory' 'edit' %}" class="{% if selected_category == 'edit' %}active{% endif %}">Modifications</a>
+            <a href="{% url 'propertyApp:NotificationsByCategory' 'delete' %}" class="{% if selected_category == 'delete' %}active{% endif %}">Suppressions</a>
+            
+           
+            <!-- <a href="{% url 'propertyApp:favorite_notif' %}" class="">Favoris</a>
+            <a href="{% url 'propertyApp:unfavorite_notif' %}" class="">Non favoris</a>              
+
+            <a href="{% url 'propertyApp:read_notif' %}" class="">Lues</a>
+            <a href="{% url 'propertyApp:unread_notif'%}" class="">Non lues</a> -->
+        </section> 
+
+        
+        
+        <section>
+            {% for notification in notifications.all %}
+                {% if notification.user == request.user %}
+                    <section class="notification">
+                        <input type="checkbox" name="checkbox" class="selected-one" id="checkbox-{{ notification.id }}">
+
+                        {% if notification.category == 'delete' %}
+                            <a class="notif">                    
+                                <span>Vous avez {{ notification.message|truncatewords:15 }} </span>
+                                <span> le {{ notification.created_at|date}} à {{ notification.created_at|date:"H\hi" }}</span>                        
+                            </a>
+                        {% else %}
+                            {% if notification.property.is_delete == True %}
+                                <a class="notif">                        
+                                    <span>Vous avez {{ notification.message|truncatewords:15 }} </span>
+                                    <span> le {{ notification.created_at|date}} à {{ notification.created_at|date:"H\hi" }}</span>                        
+                                </a>
+                            {% else %}
+                                <a href="{% url 'propertyApp:property_notification' notification.property.id %}" class="notif">                        
+                                    <span>Vous avez {{ notification.message|truncatewords:15 }} </span>
+                                    <span> le {{ notification.created_at|date}} à {{ notification.created_at|date:"H\hi" }}</span>                        
+                                </a>
+                            {% endif %}
+                        {% endif %}
+
+                        <!-- <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#05737f"><path d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"/></svg> -->
+                        
+                        <div class="svg_container">
+                            <svg id="svg_notif-{{ notification.id }}" xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px" fill="#0b6ba5"><path d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"/></svg>
+                        </div>
+                    </section>
+
+
+                    <div class="del_one_notif_modal hide svg_notif-{{ notification.id }} hide">
+                        <div class="modal-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="#e8eaed"><path d="m40-120 440-760 440 760H40Zm104-60h672L480-760 144-180Zm340.18-57q12.82 0 21.32-8.68 8.5-8.67 8.5-21.5 0-12.82-8.68-21.32-8.67-8.5-21.5-8.5-12.82 0-21.32 8.68-8.5 8.67-8.5 21.5 0 12.82 8.68 21.32 8.67 8.5 21.5 8.5ZM454-348h60v-224h-60v224Zm26-122Z"/></svg>
+                        </div>
+
+                        <strong class="warning">Attention !! Cette action est irréversible.</strong>
+                        <!-- <h1>Suppression de la propriété</h1> -->
+                        <p style="text-align: center;">Êtes-vous sûr de vouloir supprimer la <span style="color: #0b6ba5; font-weight: 600;">notification  n° {{ notification.id }}</span></p>
+
+                        <div>
+                            <button class="btn_cancel_del_one_notif">Annuler</button>
+
+                            <form action="{% url 'propertyApp:delete_single_notif' notification.pk  %}" method="post">
+                                {% csrf_token %}
+                            <button class="btn_delete_single_notification" title="Supprimer la notif-{{ notification.pk }}">Supprimer</button>
+                            </form>
+                        </div>
+                    </div>
+                    {% else %}
+                        <section class="notification">
+                            <input type="checkbox" name="checkbox" class="selected-one" id="checkbox-{{ notification.id }}">
+
+                            {% if notification.category == 'delete' %}
+                                <a class="notif">                        
+                                    <span>L'utilisateur {{ notification.user }} a {{ notification.message }}</span>
+                                    <span> le {{ notification.created_at|date}} à {{ notification.created_at|date:"H\hi" }}</span>                        
+                                </a>
+                            {% else %}
+                                {% if notification.property.is_delete == True %}
+                                    <a class="notif">                        
+                                        <span>L'utilisateur {{ notification.user }} a {{ notification.message }}</span>
+                                        <span>{{ notification.created_at|date }} à {{ notification.created_at|date:"H\hi" }}</span> 
+                                    </a>
+                                {% else %}
+                                    <a href="{% url 'propertyApp:property_notification' notification.property.id %}" class="notif">                        
+                                        <span>L'utilisateur {{ notification.user }} a {{ notification.message }}</span>
+                                        <span>{{ notification.created_at|date }} à {{ notification.created_at|date:"H\hi" }}</span> 
+                                    </a>
+                                {% endif %}
+                            {% endif %}
+
+                            <div class="svg_container">
+                                <svg id="svg_notif-{{ notification.id }}" xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px" fill="#0b6ba5"><path d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"/></svg>
+                            </div>
+                        </section>
+
+
+                        <div class="del_one_notif_modal hide svg_notif-{{ notification.id }} hide">
+                            <div class="modal-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="#e8eaed"><path d="m40-120 440-760 440 760H40Zm104-60h672L480-760 144-180Zm340.18-57q12.82 0 21.32-8.68 8.5-8.67 8.5-21.5 0-12.82-8.68-21.32-8.67-8.5-21.5-8.5-12.82 0-21.32 8.68-8.5 8.67-8.5 21.5 0 12.82 8.68 21.32 8.67 8.5 21.5 8.5ZM454-348h60v-224h-60v224Zm26-122Z"/></svg>
+                            </div>
+
+                            <strong class="warning">Attention !! Cette action est irréversible.</strong>
+                            <!-- <h1>Suppression de la propriété</h1> -->
+                            <p style="text-align: center;">Êtes-vous sûr de vouloir supprimer la <span style="color: #0b6ba5; font-weight: 600;">notification  n° {{ notification.id }}</span></p>
+    
+                            <div>
+                                <button class="btn_cancel_del_not_user_notif btn_cancel_del_one_notif">Annuler</button>
+    
+                                <form action="{% url 'propertyApp:delete_single_notif' notification.pk  %}" method="post">
+                                    {% csrf_token %}
+                                <button class="btn_delete_single_notification" title="Supprimer la notif-{{ notification.pk }}">Supprimer</button>
+                                </form>
+                            </div>
+                        </div>                        
+                    {% endif %}
+                {% endfor %}        
+            </section>
+
+            <div class="zone_sombre hide"></div>
+            
+            <section class="modal_del_multi_notif hide">
+                <div class="modal-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="#e8eaed"><path d="m40-120 440-760 440 760H40Zm104-60h672L480-760 144-180Zm340.18-57q12.82 0 21.32-8.68 8.5-8.67 8.5-21.5 0-12.82-8.68-21.32-8.67-8.5-21.5-8.5-12.82 0-21.32 8.68-8.5 8.67-8.5 21.5 0 12.82 8.68 21.32 8.67 8.5 21.5 8.5ZM454-348h60v-224h-60v224Zm26-122Z"/></svg>
+                </div>
+
+                <strong class="warning">Attention !! Cette action est irréversible.</strong>
+                <p style="text-align: center;">Êtes-vous sûr de vouloir supprimer les <span style="color: #0b6ba5; font-weight: 600;">notifications sélectionnées</span></p>
+                <!-- <h1>Suppression de la propriété</h1> -->
+
+                <div>
+                    <button class="btn_cancel_multiple_notifications">Annuler</button>
+
+                    <form action="{% url 'propertyApp:delete_all_notif' %}" method="post">
+                        {% csrf_token %}
+                        <button class="btn_delete_multiple_notifications hide" title="Supprimer toutes les notifications">Supprimer</button>
+                    </form>
+                </div>
+            </section>
+    </section>        
+{% endblock %}

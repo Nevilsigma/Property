@@ -1,0 +1,272 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %} Index {% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'propertyApp/css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'propertyApp/css/Home.css' %}"> 
+    <link rel="stylesheet" href="{% static 'propertyApp/css/font.css' %}"> 
+    <link rel="shortcut icon" href="{% static 'propertyApp/images/property_favicon.png' %}" type="image/favicon">
+    <script src="{% static 'propertyApp/js/base.js' %}" async></script>
+</head>
+<body>
+    <!-- Container -->
+    <div class="container">
+        <div class="sidebar">
+            <!-- Main Menu -->
+            <header class="sidebar-header" style="flex-direction: column;">
+                <div class="header-logo" id="toggle">
+                    <strong>P</strong>
+                </div>
+                <!-- <button class="toggler" id="sidebar-toggler">
+                     <svg xmlns="http://www.w3.org/2000/svg" height="40px" viewBox="0 -960 960 960" width="40px" fill="#00"><path d="M560.67-240 320-480.67l240.67-240.66L608-674 414.67-480.67 608-287.33 560.67-240Z"/></svg>
+                </button> -->
+                <nav class="sidebar-nav">
+                    {% block nav-list %}
+                        <ul class="nav-list primary-nav">
+                            <li class="nav-item">
+                                <a href="{% url 'propertyApp:Home'%}" class="nav-link" id="special_btn">
+                                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e8eaed"><path d="M520-600v-240h320v240H520ZM120-440v-400h320v400H120Zm400 320v-400h320v400H520Zm-400 0v-240h320v240H120Zm80-400h160v-240H200v240Zm400 320h160v-240H600v240Zm0-480h160v-80H600v80ZM200-200h160v-80H200v80Zm160-320Zm240-160Zm0 240ZM360-280Z"/></svg>
+                                    <span class="nav-label">Tableau de bord</span>
+                                </a>
+                                <!-- <span class="nav-tooltip">Tableau de bord</span> -->
+                            </li>
+                            <li class="nav-item">
+                                <a href="{% url 'propertyApp:add'%}" class="nav-link">
+                                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e8eaed"><path d="M200-200v-200h240v200-200H200v200Zm480-360ZM40-120v-400l280-200 280 200-28.5 28.5L543-463 320-622 120-480v280h80v-200h240v280h-80v-200h-80v200H40Zm880-720v405q-17-18-37-32.5T840-493v-267H480v56l-80-58v-78h520ZM680-600h80v-80h-80v80Zm40 560q-83 0-141.5-58.5T520-240q0-83 58.5-141.5T720-440q83 0 141.5 58.5T920-240q0 83-58.5 141.5T720-40Zm-20-80h40v-100h100v-40H740v-100h-40v100H600v40h100v100Z"/></svg>
+                                    <span class="nav-label">Ajouter une propriété</span>
+                                </a>
+                                <!-- <span class="nav-tooltip">Ajouter une propriété</span> -->
+                        
+                            </li>
+        
+                            <li class="nav-item">
+                                <a href="{% url 'propertyApp:PropertyList'%}" class="nav-link">
+                                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e8eaed"><path d="M680-600h80v-80h-80v80Zm0 160h80v-80h-80v80Zm0 160h80v-80h-80v80Zm0 160v-80h160v-560H480v56l-80-58v-78h520v720H680Zm-640 0v-400l280-200 280 200v400H360v-200h-80v200H40Zm80-80h80v-200h240v200h80v-280L320-622 120-480v280Zm560-360ZM440-200v-200H200v200-200h240v200Z"/></svg>
+                                    <span class="nav-label">Liste des propriétés</span>
+                                </a>
+                                <!-- <span class="nav-tooltip">Liste des propriétés</span> -->
+                            </li>
+        
+                            <li class="nav-item">
+                                <a href="{% url 'propertyApp:PropertyAvailable'%}" class="nav-link">
+                                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e8eaed"><path d="m424-312 282-282-56-56-226 226-114-114-56 56 170 170ZM200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm0-80h560v-560H200v560Zm0-560v560-560Z"/></svg>        
+                                    <span class="nav-label">Propriétés Disponibles</span>
+                                </a>
+                                <!-- <span class="nav-tooltip">Propriétés Disponible</span> -->
+                            </li>
+        
+        
+                            <li class="nav-item">
+                                <a href="{% url 'propertyApp:PropertySold'%}" class="nav-link">
+                                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e8eaed"><path d="M856-390 570-104q-12 12-27 18t-30 6q-15 0-30-6t-27-18L103-457q-11-11-17-25.5T80-513v-287q0-33 23.5-56.5T160-880h287q16 0 31 6.5t26 17.5l352 353q12 12 17.5 27t5.5 30q0 15-5.5 29.5T856-390ZM513-160l286-286-353-354H160v286l353 354ZM260-640q25 0 42.5-17.5T320-700q0-25-17.5-42.5T260-760q-25 0-42.5 17.5T200-700q0 25 17.5 42.5T260-640Zm220 160Z"/></svg>
+                                    <span class="nav-label">Propriétés vendues</span>
+                                </a>
+                                <!-- <span class="nav-tooltip">propriétés Vendu</span> -->
+                            </li>
+        
+                            <li class="nav-item">
+                                <a href="{% url 'propertyApp:PropertyRented'%}" class="nav-link">
+                                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e8eaed"><path d="M760-400v-260L560-800 360-660v60h-80v-100l280-200 280 200v300h-80ZM560-800Zm20 160h40v-40h-40v40Zm-80 0h40v-40h-40v40Zm80 80h40v-40h-40v40Zm-80 0h40v-40h-40v40ZM280-220l278 76 238-74q-5-9-14.5-15.5T760-240H558q-27 0-43-2t-33-8l-93-31 22-78 81 27q17 5 40 8t68 4q0-11-6.5-21T578-354l-234-86h-64v220ZM40-80v-440h304q7 0 14 1.5t13 3.5l235 87q33 12 53.5 42t20.5 66h80q50 0 85 33t35 87v40L560-60l-280-78v58H40Zm80-80h80v-280h-80v280Z"/></svg>
+                                    <span class="nav-label">Propriétés en location</span>
+                                </a>
+                                <!-- <span class="nav-tooltip">Propriétés en location</span> -->
+                            </li>
+
+                            <li class="nav-item">
+                                <a href="{% url 'clients:clients_list' %}" class="nav-link">
+                                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e8eaed"><path d="m480-840 320 240v480H160v-480l320-240Zm0 480q50 0 85-35t35-85q0-50-35-85t-85-35q-50 0-85 35t-35 85q0 50 35 85t85 35Zm0-80q-17 0-28.5-11.5T440-480q0-17 11.5-28.5T480-520q17 0 28.5 11.5T520-480q0 17-11.5 28.5T480-440Zm0 200q-41 0-80 10t-74 30h308q-35-20-74-30t-80-10ZM240-560v320q52-39 113-59.5T480-320q66 0 127 20.5T720-240v-320L480-740 240-560Zm240 80Z"/></svg>
+                                    <span class="nav-label">Liste des clients</span>
+                                </a>
+                                <!-- <span class="nav-tooltip">Liste des clients</span> -->
+                            </li>
+                        </ul>
+        
+                        <!-- Account -->
+                        <ul class="nav-list secondary-nav">
+                            <li class="nav-item">
+                                <a href="#" class="nav-link">
+                                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e8eaed"><path d="m370-80-16-128q-13-5-24.5-12T307-235l-119 50L78-375l103-78q-1-7-1-13.5v-27q0-6.5 1-13.5L78-585l110-190 119 50q11-8 23-15t24-12l16-128h220l16 128q13 5 24.5 12t22.5 15l119-50 110 190-103 78q1 7 1 13.5v27q0 6.5-2 13.5l103 78-110 190-118-50q-11 8-23 15t-24 12L590-80H370Zm70-80h79l14-106q31-8 57.5-23.5T639-327l99 41 39-68-86-65q5-14 7-29.5t2-31.5q0-16-2-31.5t-7-29.5l86-65-39-68-99 42q-22-23-48.5-38.5T533-694l-13-106h-79l-14 106q-31 8-57.5 23.5T321-633l-99-41-39 68 86 64q-5 15-7 30t-2 32q0 16 2 31t7 30l-86 65 39 68 99-42q22 23 48.5 38.5T427-266l13 106Zm42-180q58 0 99-41t41-99q0-58-41-99t-99-41q-59 0-99.5 41T342-480q0 58 40.5 99t99.5 41Zm-2-140Z"/></svg>
+                                    <span class="nav-label">Paramètres</span>
+                                </a>
+                                <!-- <span class="nav-tooltip">Paramètres</span> -->
+                            </li>
+                        
+                            <li class="nav-item">
+                                <a href="{% url 'account:logout' %}" class="nav-link">
+                                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e8eaed"><path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h280v80H200v560h280v80H200Zm440-160-55-58 102-102H360v-80h327L585-622l55-58 200 200-200 200Z"/></svg>
+                                    <span class="nav-label">Déconnexion</span>
+                                </a>
+                                <!-- <span class="nav-tooltip">Déconnexion</span> -->
+                            </li>
+                        </ul>
+                    {% endblock %}
+                </nav>
+            </header>
+
+        </div>
+    </div>
+
+    <!-- 2e container -->
+    {% block second-container-entire %}
+    <div class="second-container">
+        <header class="header">
+            <nav class="nav">
+                {% block header %}
+                    <div class="text-accueil">
+                        <h1>Accueil</h1>
+                        <p>Générez des beaux visuels pour vos propriétés</p>
+                    </div>
+                {% endblock %}
+
+                <div class="user">
+                    {% block special_btn %}
+                        <a href="{% url 'propertyApp:add'%}" class="add-new-home-btn">Ajouter une propriété</a>
+                        
+                        <!-- <a href="{% url 'propertyApp:add'%}" class="add-new-home-btn2">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px" fill="#e8eaed"><path d="M200-200v-200h240v200-200H200v200Zm480-360ZM40-120v-400l280-200 280 200-28.5 28.5L543-463 320-622 120-480v280h80v-200h240v280h-80v-200h-80v200H40Zm880-720v405q-17-18-37-32.5T840-493v-267H480v56l-80-58v-78h520ZM680-600h80v-80h-80v80Zm40 560q-83 0-141.5-58.5T520-240q0-83 58.5-141.5T720-440q83 0 141.5 58.5T920-240q0 83-58.5 141.5T720-40Zm-20-80h40v-100h100v-40H740v-100h-40v100H600v40h100v100Z"/></svg>
+                        </a> -->
+                    {% endblock %}
+
+                    <!-- Notifications -->
+                    {% if property.notifications != '' %}
+                        <li class="icon">
+                            <a class="notifs-icon" href="{% url 'propertyApp:Notifications'%}">
+                                <span><svg xmlns="http://www.w3.org/2000/svg" height="30px" viewBox="0 -960 960 960" width="30px" fill="#00"><path d="M160-200v-66.67h80v-296q0-83.66 49.67-149.5Q339.33-778 420-796v-24q0-25 17.5-42.5T480-880q25 0 42.5 17.5T540-820v24q80.67 18 130.33 83.83Q720-646.33 720-562.67v296h80V-200H160Zm320-301.33ZM480-80q-33 0-56.5-23.5T400-160h160q0 33-23.5 56.5T480-80ZM306.67-266.67h346.66v-296q0-72-50.66-122.66Q552-736 480-736t-122.67 50.67q-50.66 50.66-50.66 122.66v296Z"/></svg></span>
+                        
+                            </a>
+                        </li>
+                    {% else %}
+                        <li class="icon">
+                            <a class="notifs-icon" href="{% url 'propertyApp:Notifications'%}">
+                                <span><svg xmlns="http://www.w3.org/2000/svg" height="30px" viewBox="0 -960 960 960" width="30px" fill="#00"><path d="M160-200v-66.67h80v-296q0-83.66 49.67-149.5Q339.33-778 420-796v-24q0-25 17.5-42.5T480-880q25 0 42.5 17.5T540-820v24q80.67 18 130.33 83.83Q720-646.33 720-562.67v296h80V-200H160Zm320-301.33ZM480-80q-33 0-56.5-23.5T400-160h160q0 33-23.5 56.5T480-80ZM306.67-266.67h346.66v-296q0-72-50.66-122.66Q552-736 480-736t-122.67 50.67q-50.66 50.66-50.66 122.66v296Z"/></svg></span>
+                                <strong>{{ notifications }}</strong>
+                            </a>
+                        </li>
+                    {% endif %}
+                    <!-- Profil -->
+                    <li class="icon profil" title="{{ user.full_name|upper }}">
+                        {% if user.image %}  
+                            <a href="{% url 'account:profil'%}">
+                                <img src="{{user.image.url}}" alt="" id="profileImage">
+                            </a>
+                        {%else%}
+                            <a href="{% url 'account:profil'%}">
+                                <span><svg xmlns="http://www.w3.org/2000/svg" height="30px" viewBox="0 -960 960 960" width="30px" fill="#00"><path d="M480-480.67q-66 0-109.67-43.66Q326.67-568 326.67-634t43.66-109.67Q414-787.33 480-787.33t109.67 43.66Q633.33-700 633.33-634t-43.66 109.67Q546-480.67 480-480.67ZM160-160v-100q0-36.67 18.5-64.17T226.67-366q65.33-30.33 127.66-45.5 62.34-15.17 125.67-15.17t125.33 15.5q62 15.5 127.28 45.3 30.54 14.42 48.96 41.81Q800-296.67 800-260v100H160Zm66.67-66.67h506.66V-260q0-14.33-8.16-27-8.17-12.67-20.5-19-60.67-29.67-114.34-41.83Q536.67-360 480-360t-111 12.17Q314.67-335.67 254.67-306q-12.34 6.33-20.17 19-7.83 12.67-7.83 27v33.33ZM480-547.33q37 0 61.83-24.84Q566.67-597 566.67-634t-24.84-61.83Q517-720.67 480-720.67t-61.83 24.84Q393.33-671 393.33-634t24.84 61.83Q443-547.33 480-547.33Zm0-86.67Zm0 407.33Z"/></svg></span>
+                            </a>
+                        {%endif%}
+                    </li>
+                </div>
+                    
+            </nav>
+        </header>
+       
+
+        <main class="content"> 
+            <section class="content-header">
+                {% block searchProperty %}
+                    <form class="search-form" method="get" action="{% url 'propertyApp:house_search_result' %}">
+                        <div class="search-content">
+                            <section>
+                                <div>
+                                    <input name="title-house" type="text" placeholder="Rechercher via le titre...">
+                                </div>
+    
+                                <div>
+                                    <input name="ref" type="text" placeholder="Rechercher via la référence...">
+                                </div>
+
+                            </section>
+                            
+                            <section>
+                                <div>
+                                    <input name="date_start" type="date" name="searchDateStart" id="search-date-start">
+                                </div>
+                                
+                                <div>
+                                    <input name="date_end" type="date" name="searchDateEnd" id="search-date-end">
+                                </div>  
+
+
+                                <button type="submit">Rechercher</button>
+                            </section> 
+                        </div>
+                    </form>
+                {% endblock %}
+            </section>
+            {%  block cards %} 
+                <section class="cards">
+                    <a class="card card-color-1" href="{% url 'propertyApp:recently_add' %}">
+                       Récemment ajoutées
+                        <strong>{{ recently_add_number }}</strong>
+                    </a>
+
+                    <a  class="card card-color-2" href="{% url 'propertyApp:PropertyAvailable' %}">
+                       Propriétés Disponibles
+                        <strong>{{ available_property }}</strong>
+                    </a>
+
+                    <a class="card card-color-3" href="{% url 'propertyApp:PropertySold'%}">
+                       Propriétés Vendus
+                        <strong>{{ property_sold }}</strong>
+                    </a>
+
+                    <a  class="card card-color-4" href="{% url 'propertyApp:PropertyRented'%}">
+                       Propriétés en Location 
+                        <strong>{{ property_rented }}</strong>
+                    </a>
+
+                    <a class="card card-color-1" href="{% url 'propertyApp:PropertyList'%}">
+                        Liste des propriétés
+                         <strong>{{ liste_des_proprietes }}</strong>
+                     </a>
+                </section>
+            {% endblock %} 
+
+
+
+            <!-- Le preloder -->
+            {% block loader %}
+                <div class="wrapper">
+                    <div class="loader">
+                        <div class="dot"></div>
+                    </div>
+        
+                        
+                    <div class="loader">
+                        <div class="dot"></div>
+                    </div>
+        
+                        
+                    <div class="loader">
+                        <div class="dot"></div>
+                    </div>
+        
+                        
+                    <div class="loader">
+                        <div class="dot"></div>
+                    </div>
+        
+                        
+                    <div class="loader">
+                        <div class="dot"></div>
+                    </div>
+        
+                        
+                    <div class="loader">
+                        <div class="dot"></div>
+                    </div>
+                </div>
+            {% endblock %}
+
+            <!-- Le block content -->
+            {% block content %} {% endblock %}
+            {% block css %} {% endblock %}
+            {% block js %} {% endblock %}
+        </main>
+    </div>
+    {% endblock %}
+</body>
+</html>

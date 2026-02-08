@@ -1,0 +1,14 @@
+{% extends 'account/list_members.html' %}
+
+{% block content__header %}
+<div>
+    <h1 class="main_content__h1" style="font-weight: normal;"><strong style="color: #0b6ba5;">{{ nombre_de_membres}}</strong> membres trouvés </h1>
+</div>
+{% endblock %}
+
+
+{% block reset_search %}
+    <div class="reset_search" style="cursor: pointer;">
+        <span>Réinitialiser la recherche</span>
+    </div>
+{% endblock %}

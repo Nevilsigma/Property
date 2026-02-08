@@ -1,0 +1,257 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil</title>
+    <link rel="stylesheet" href="{% static 'account/css/profil.css' %}">
+    <link rel="shortcut icon" href="{% static 'propertyApp/images/property_favicon.png' %}" type="image/favicon">
+    <script src="{% static 'account/js/profil.js' %}" defer></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="container-header-logo">
+                <div class="header-logo">
+                    <strong>P</strong>
+                </div>
+
+                <!-- <button class="toggle" id="sidebar-toggler">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="40px" viewBox="0 -960 960 960" width="40px" fill="#00"><path d="M560.67-240 320-480.67l240.67-240.66L608-674 414.67-480.67 608-287.33 560.67-240Z"/></svg>
+                </button> -->
+            </div>
+            <nav>
+                <ul class="navigation">
+                    <li class="nav-item">
+                        <a href="{% url 'propertyApp:Home' %}">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e8eaed"><path d="M520-600v-240h320v240H520ZM120-440v-400h320v400H120Zm400 320v-400h320v400H520Zm-400 0v-240h320v240H120Zm80-400h160v-240H200v240Zm400 320h160v-240H600v240Zm0-480h160v-80H600v80ZM200-200h160v-80H200v80Zm160-320Zm240-160Zm0 240ZM360-280Z"/></svg>
+                            <span>Accueil</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="{% url 'account:profil'%} ">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e8eaed"><path d="M480-480q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47ZM160-160v-112q0-34 17.5-62.5T224-378q62-31 126-46.5T480-440q66 0 130 15.5T736-378q29 15 46.5 43.5T800-272v112H160Zm80-80h480v-32q0-11-5.5-20T700-306q-54-27-109-40.5T480-360q-56 0-111 13.5T260-306q-9 5-14.5 14t-5.5 20v32Zm240-320q33 0 56.5-23.5T560-640q0-33-23.5-56.5T480-720q-33 0-56.5 23.5T400-640q0 33 23.5 56.5T480-560Zm0-80Zm0 400Z"/></svg>
+                            <span>Page de profil</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="{% url 'account:add_member'%} ">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="30px" viewBox="0 -960 960 960" width="24px" fill="#e8eaed"><path d="M720-400v-120H600v-80h120v-120h80v120h120v80H800v120h-80Zm-360-80q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47ZM40-160v-112q0-34 17.5-62.5T104-378q62-31 126-46.5T360-440q66 0 130 15.5T616-378q29 15 46.5 43.5T680-272v112H40Zm80-80h480v-32q0-11-5.5-20T580-306q-54-27-109-40.5T360-360q-56 0-111 13.5T140-306q-9 5-14.5 14t-5.5 20v32Zm240-320q33 0 56.5-23.5T440-640q0-33-23.5-56.5T360-720q-33 0-56.5 23.5T280-640q0 33 23.5 56.5T360-560Zm0-80Zm0 400Z"/></svg>
+                            <span>Ajouter un membre</span>
+                        </a>
+                    </li>
+                    
+                    <li class="nav-item">
+                        <a href="{% url 'account:list_members'%} ">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="30px" viewBox="0 -960 960 960" width="24px" fill="#e8eaed"><path d="M0-240v-63q0-43 44-70t116-27q13 0 25 .5t23 2.5q-14 21-21 44t-7 48v65H0Zm240 0v-65q0-32 17.5-58.5T307-410q32-20 76.5-30t96.5-10q53 0 97.5 10t76.5 30q32 20 49 46.5t17 58.5v65H240Zm540 0v-65q0-26-6.5-49T754-397q11-2 22.5-2.5t23.5-.5q72 0 116 26.5t44 70.5v63H780Zm-455-80h311q-10-20-55.5-35T480-370q-55 0-100.5 15T325-320ZM160-440q-33 0-56.5-23.5T80-520q0-34 23.5-57t56.5-23q34 0 57 23t23 57q0 33-23 56.5T160-440Zm640 0q-33 0-56.5-23.5T720-520q0-34 23.5-57t56.5-23q34 0 57 23t23 57q0 33-23 56.5T800-440Zm-320-40q-50 0-85-35t-35-85q0-51 35-85.5t85-34.5q51 0 85.5 34.5T600-600q0 50-34.5 85T480-480Zm0-80q17 0 28.5-11.5T520-600q0-17-11.5-28.5T480-640q-17 0-28.5 11.5T440-600q0 17 11.5 28.5T480-560Zm1 240Zm-1-280Z"/></svg>
+                            <span>Liste des membres</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="{% url 'propertyApp:Notifications'%}">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="30px" viewBox="0 -960 960 960" width="30px" fill="#e8eaed"><path d="M160-200v-66.67h80v-296q0-83.66 49.67-149.5Q339.33-778 420-796v-24q0-25 17.5-42.5T480-880q25 0 42.5 17.5T540-820v24q80.67 18 130.33 83.83Q720-646.33 720-562.67v296h80V-200H160Zm320-301.33ZM480-80q-33 0-56.5-23.5T400-160h160q0 33-23.5 56.5T480-80ZM306.67-266.67h346.66v-296q0-72-50.66-122.66Q552-736 480-736t-122.67 50.67q-50.66 50.66-50.66 122.66v296Z"/></svg>
+                            <span>Notifications</span>
+                        </a>
+                    </li>
+                </ul>
+
+
+                <ul class="navigation">
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e8eaed"><path d="m370-80-16-128q-13-5-24.5-12T307-235l-119 50L78-375l103-78q-1-7-1-13.5v-27q0-6.5 1-13.5L78-585l110-190 119 50q11-8 23-15t24-12l16-128h220l16 128q13 5 24.5 12t22.5 15l119-50 110 190-103 78q1 7 1 13.5v27q0 6.5-2 13.5l103 78-110 190-118-50q-11 8-23 15t-24 12L590-80H370Zm70-80h79l14-106q31-8 57.5-23.5T639-327l99 41 39-68-86-65q5-14 7-29.5t2-31.5q0-16-2-31.5t-7-29.5l86-65-39-68-99 42q-22-23-48.5-38.5T533-694l-13-106h-79l-14 106q-31 8-57.5 23.5T321-633l-99-41-39 68 86 64q-5 15-7 30t-2 32q0 16 2 31t7 30l-86 65 39 68 99-42q22 23 48.5 38.5T427-266l13 106Zm42-180q58 0 99-41t41-99q0-58-41-99t-99-41q-59 0-99.5 41T342-480q0 58 40.5 99t99.5 41Zm-2-140Z"/></svg>
+                            <span class="nav-label">Paramètres</span>
+                        </a>
+                    </li>
+                        
+                    <li class="nav-item">
+                        <a href="{% url 'account:logout' %}" class="nav-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e8eaed"><path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h280v80H200v560h280v80H200Zm440-160-55-58 102-102H360v-80h327L585-622l55-58 200 200-200 200Z"/></svg>
+                            <span class="nav-label">Déconnexion</span>
+                        </a>
+                        <!-- <span class="nav-tooltip">Déconnexion</span> -->
+                    </li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <div class="main_content__header">
+                <h1 class="main_content__h1">Page de profil</h1>
+
+                <div class="btn-profil-container">
+                    <a href="{% url 'propertyApp:Home' %}" class="btn-profil-link">Page Accueil</a>
+                </div>
+            </div>
+
+        
+            <div style="margin-bottom: 10px;">
+                {% for message in messages %}
+                    <span style="color: white; font-weight: 900; background-color: #0b6ba5; padding: 5px 10px;">{{message}}</span>
+                {% endfor %}
+            </div>
+
+            <div class="user">
+                <!-- Image -->
+                <div class="picture">
+                    <div class="profile-container">
+                        <div class="profile-image show-modal-image" id="profileImageContainer">
+                            <div class="profil">     
+                                {% if user.image %}  
+                                    <img src="{{user.image.url}}" alt="" id="profileImage">
+                                {%else%}
+                                    
+                                {%endif%}
+                       
+                                <div class="edit-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6">
+                                        <path d="M21.731 2.269a2.625 2.625 0 0 0-3.712 0l-1.157 1.157 3.712 3.712 1.157-1.157a2.625 2.625 0 0 0 0-3.712ZM19.513 8.199l-3.712-3.712-12.15 12.15a5.25 5.25 0 0 0-1.32 2.214l-.8 2.685a.75.75 0 0 0 .933.933l2.685-.8a5.25 5.25 0 0 0 2.214-1.32L19.513 8.2Z" />
+                                    </svg>
+                                </div>
+                            </div>
+        
+        
+                            <!-- <form action="">
+                                <input type="file" id="fileInput" accept="image/*" onchange="changeImage(event)" style="display:none;">
+                            </form> -->
+                        </div>
+                    </div>
+                    
+                    <ul>
+                        <p>{{ user.username|upper }}</p>
+                        <p>{{ user.job }}</p>
+                        
+                        <a class="buttons" href="{% url 'account:change_password' %}">Changer votre mot de passe</a>                        
+                    </ul>
+                </div>
+
+                <!-- Informations de l'utilisateur -->
+                <div class="user-infos">
+                    <ul>
+                        <div class="grid">
+                            <!-- 1ère colonne : les titres -->
+                            <div>
+                                <p>
+                                    <label>Nom et prénom</label> 
+                                </p>
+                                <p>
+                                    <label>Nationalité</label>
+                                </p>
+                                <p>
+                                    <label>Adresse électronique</label> 
+                                </p>
+                                <p>
+                                    <label>Numéro de téléphone</label>
+                                </p>
+                                <p>
+                                    <label>Adresse</label>
+                                </p>  
+                            </div>
+    
+    
+                            <!-- 2e colonne : Les valeurs -->
+                            <div>
+                                <p>
+                                    <strong>{{ user.full_name|upper }}</strong> 
+                                </p>
+                                <p>
+                                    <strong>{{ user.nationality}}</strong>
+                                </p>
+                                <p>
+                                    <strong>{{ user.email }}</strong>
+                                </p>
+                                <p>
+                                    {% if user.tel is not None %}
+                                        <strong>{{ user.tel }}</strong>
+                                    {% else %}
+                                        <strong></strong>
+                                    {% endif %}
+                                </p>
+                                <p>
+                                    <strong>{{ user.localisation }}</strong>
+                                </p>  
+                            </div>
+                        </div>
+                      
+                        <div>
+                            <a href="{% url  'account:edit_profil' user.id %}" class="buttons" href="#">Editer votre profil</a>
+                        </div>
+                    </ul>
+
+                </div>
+            </div> 
+            
+            
+            <!-- La zone sombre -->
+            <div class="opacity-of-container"></div>
+
+            <!-- Le modal qui permet de changer d'image -->
+            <div class="modal-img">
+                <div class="close-modal-icon">
+                    <div title="Fermer le modal">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" style="fill: #0b6ba5; transform: msFilter;"><path d="M20 3H4c-1.103 0-2 .897-2 2v14c0 1.103.897 2 2 2h16c1.103 0 2-.897 2-2V5c0-1.103-.897-2-2-2zM4 19V7h16l.001 12H4z"></path><path d="m15.707 10.707-1.414-1.414L12 11.586 9.707 9.293l-1.414 1.414L10.586 13l-2.293 2.293 1.414 1.414L12 14.414l2.293 2.293 1.414-1.414L13.414 13z"></path></svg>
+                    </div>
+                </div>
+
+                <h2>Photo de profil</h2>
+                
+                <p>
+                    Votre photo de profil aide les autres utilisateurs à vous reconnaître et vous permet de savoir quand vous êtes connecté à votre compte
+                </p>
+                <form class="change_image_form" method="post" action="{% url 'account:change_image' %}" enctype="multipart/form-data">
+                    <!-- {{form}} -->
+                    {%csrf_token%}
+                
+                
+                    
+                    <div class="insertion">
+                        
+                       
+                        {% if user.image %}
+                            <img class="image" src="{{ user.image.url }}" alt="" id="profile-pic">
+                        {% else %}
+                            <img  class="image" id="profile-pic" src="" alt="">
+                        {% endif %}
+        
+                        <input type="file" name="image" accept="image/*" id="id_image">
+
+
+                        <!-- Le checkbox de suppression d'image -->
+                        <div class="clear-img">
+                            <input type="checkbox" name="image-clear" hidden id="image-clear_id">
+                            
+                            <label for="image-clear_id" title="supprimer l'image">
+                                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000"><path d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"/></svg>
+                            </label>
+                        </div>
+                    </div>
+                
+                    <div class="buttons">
+                        <div>
+                            <button style="border: none; display: flex; align-items: center;">
+                                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000"><path d="m381-240 424-424-57-56-368 367-169-170-57 57 227 226Zm0 113L42-466l169-170 170 170 366-367 172 168-538 538Z"/></svg>
+                                <span>Valider</span>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+
+<script>
+
+</script>
+
+<!-- <script>
+
+
+</script> -->
+</body>
+</html>

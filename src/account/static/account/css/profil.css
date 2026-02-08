@@ -1,0 +1,499 @@
+@import url('https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,100..900;1,100..900&family=Joti+One&family=Noto+Sans+Arabic:wght@100..900&family=Sevillana&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&display=swap');
+
+*, html, body{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+    /* Les fonts */
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-family: "Sevillana", cursive;
+    font-family: "Noto Sans Arabic", sans-serif;
+    font-family: "Joti One", cursive;
+    font-family: "Source Code Pro";
+    font-family: "Exo 2", sans-serif;
+}
+
+body{
+    background-color: #dbdfe7;
+}
+
+.container{
+    display: flex;
+}
+
+header{
+    width: 25   0px;
+    height:100vh;
+    
+    position: fixed;
+    top: 0;
+    z-index: 2;
+    background-color:#0b6ba5;
+    padding: 0px 20px;
+}
+
+
+/* Le logo */
+.container-header-logo{
+    position: relative;
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+    padding: 25px 5px 0 5px;
+    margin-bottom: 20px;
+  
+}
+
+/* Header-logo && strong */
+.header-logo strong{
+    background-color: #dbdfe7;
+    background-color: #fff;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    align-content: center;
+    text-align: center;
+    color: #0b6ba5;
+    font-weight: 700;
+    padding-left: 2px;
+    font-size: 2em;
+    display: block;
+}
+
+/* Le bouton du toggle */
+
+.container-header-logo button{
+    width: 30px;
+    height: 30px;
+    border-radius: 4px;
+    border: none;
+    background-color: #0b6ba5;
+    background-color: #fff;
+    rotate: 90deg;
+}
+
+.container-header-logo button svg{
+    width: 100%;
+    height: 100%;
+    /* fill: #fff; */
+    fill: #0b6ba5;
+}
+
+/* Les liens de navigation */
+header nav{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: calc(100vh - 110px);
+}
+
+.nav-item{
+    list-style: none;
+}
+
+
+.nav-item a{
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.4s ease;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+.nav-item a:hover{
+    color: #000;
+    background: #fff;
+
+    &  svg{
+        fill: #000;
+        transition: 0.4s ease;
+    }
+}
+
+.nav-item a svg{
+    width: 24px;
+    height: 24px;
+
+}
+
+.nav-item a span{
+    font-size: 14px;
+}
+
+
+/* Main */
+main{
+    width: calc(100% - 250px);
+    margin-left: 250px;
+    padding: 30px 30px 0 30px;
+    /* position: fixed; */
+}
+
+/* .btn-profil-container{
+    display: flex;
+    justify-content: right;
+    margin-bottom: 30px;
+} */
+
+
+.main_content__header{
+    height: 10%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+.main_content__header .main_content__h1{
+    margin-top: 0;
+    font-size: 2.5em;
+}
+
+.btn-profil-link{
+    padding: 6px 13px;
+    color: #0b6ba5;
+    border: solid 2px #0b6ba5;
+    background-color: white;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 4px;
+}
+
+.btn-profil-link:hover{
+    padding: 8px 13px;
+    color: #fff;
+    background-color: #0b6ba5;
+}
+
+
+.user{
+    display: flex;
+    padding-top: 30px;
+    gap: 20px;
+}
+
+.picture{
+    width: 300px;
+    height: 350px;
+    background-color: #fff;
+    border-radius: 5px;
+
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    padding-top: 30px;
+}
+
+.profile-container {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 1px solid black;
+    margin-bottom: 30px;
+}
+
+.profile-image{
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    /* position: relative; */
+}
+
+.profile-image .profil{
+    cursor: pointer;
+    height: 100%;
+    width: 100%;
+}
+
+.profil img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.edit-icon {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    width: 40px;
+    height: 40px;
+    background-color: white;
+    /* background-color: black; */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50px;
+}
+
+.edit-icon:hover{
+    background-color: #dbdfe7;
+}
+
+.edit-icon svg{
+    color: black;
+    /* color: #fff; */
+    width: 35px;
+    height: 35px;
+}
+
+
+/* Picture ul */
+.user ul p{
+    margin-bottom: 10px;
+}
+
+.picture ul a, .user-infos div a{
+    display: block;
+    margin-top: 20px;
+    background: #0b6ba5;
+    border-radius: 4px;
+    color: white;
+
+    padding: 8px 15px;
+    text-align: center;
+    align-content: center;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.picture ul a:hover, .user-infos div a:hover{
+    padding: 6px 13px;
+    color: #0b6ba5;
+    border: solid 2px #0b6ba5;
+    background-color: white;
+}
+
+
+/* Informations de l'utilisateur */
+.user-infos{
+    width: calc(100% - 315px);
+    height: 400px;
+    background-color: #fff;
+    border-radius: 5px;
+    padding: 20px;
+}
+
+.user-infos .grid{
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    /* 
+        300px pour la 1ère colonne et 1fr pour la 2e colonne
+    */
+}
+
+.user-infos p{
+    border-bottom: solid 2px #dbdfe7;
+    height: 50px;
+    align-content: center;
+    font-size: 1.1em;
+}
+
+.user-infos div a{
+    width: 200px;  
+}
+
+
+
+
+/* Le zone sombre */
+.opacity-of-container{
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0; 
+    right: 0;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    z-index: 0;
+    display: none;
+}
+
+.opacity-of-container.visible{
+    z-index: 1;
+    display: block;
+}
+
+/* Les propriétés du modal change-image */
+.modal-img{
+    /* border: solid; */
+    width: 400px;
+    height: 500px;
+    border-radius: 20px;
+    transition: all 0.3s ease-in-out;
+
+    position: absolute;
+    top: 10%;
+    left: 40%;
+    right: 0;
+    bottom: 50%;
+    padding: 20px;
+    color: #000;
+    background-color: #fff;
+
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    z-index: -10;
+    opacity: 0;
+}
+
+.modal-img.visible{
+    z-index: 2;
+    opacity: 1;
+}
+
+.close-modal-icon{
+    margin-bottom: 20px;
+    margin-right: 10px;
+    align-self: flex-end;
+}
+
+.close-modal-icon svg:hover{
+    transform: scale(1.1);
+    cursor: pointer;
+    transition: 200ms all linear;
+}
+
+.modal-img h2{
+    align-self: flex-start;
+    font-size: 2em;
+    margin-bottom: 10px;
+}
+
+.modal-img p{
+    font-size: 16px;
+}
+
+
+
+.change_image_form{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.insertion{
+    margin: 30px 0;
+    border: solid 1px black;
+    border-radius: 50%;
+    width: 200px;
+    height: 200px;
+    position: relative;
+    cursor: pointer;
+}
+
+.insertion .image{
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    border-radius: 10px;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 1;
+    border-radius: 50%;
+    margin-bottom: 30px;
+    cursor: pointer;
+}
+
+.insertion #id_image{
+    opacity: 0;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.insertion:hover, .insertion .image:hover, .insertion #id_image:hover{
+    cursor: pointer;
+}
+
+
+/* clear-img */
+.insertion .clear-img{
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 7%;
+    right: 16%;
+    border-radius: 50%;
+    background-color: #dbdfe7;
+}
+
+.insertion .clear-img label{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.insertion .clear-img.is-clicked{
+    background-color: red;
+}
+
+.insertion .clear-img.is-clicked label svg{
+    fill: #dbdfe7;
+}
+
+
+.insertion .clear-img input:hover, .insertion .clear-img label:hover{
+    cursor: pointer;
+}
+
+
+
+.buttons{
+    display: flex;
+    gap: 20px;
+}
+
+
+.buttons div button{
+    /* padding: 8px 20px; */
+    background-color: #0b6ba5;
+    display: flex;
+    justify-content: center;
+    border-radius: 50px;
+    width: 150px;
+    height: 35px;
+    gap: 5px;
+}
+
+.buttons div button:hover{
+    cursor: pointer;
+}
+
+
+
+.buttons div button svg{
+    width: 20px;
+    height: 20px;
+    fill: #fff;
+}
+
+.buttons div button span, .buttons div label span{
+    font-size: 14px;
+    font-weight: 900;
+    color: #fff;
+}

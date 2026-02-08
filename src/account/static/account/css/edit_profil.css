@@ -1,0 +1,254 @@
+@import url('https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,100..900;1,100..900&family=Joti+One&family=Noto+Sans+Arabic:wght@100..900&family=Sevillana&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&display=swap');
+
+*, html, body{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+    /* Les fonts */
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-family: "Sevillana", cursive;
+    font-family: "Noto Sans Arabic", sans-serif;
+    font-family: "Joti One", cursive;
+    font-family: "Source Code Pro";
+    font-family: "Exo 2", sans-serif;
+}
+
+body{
+    background-color: #dbdfe7;
+}
+
+.container{
+    display: flex;
+}
+
+header{
+    width: 250px;
+    height:100vh;
+    
+    position: fixed;
+    top: 0;
+    z-index: 2;
+    background-color:#0b6ba5;
+    padding: 0px 20px;
+}
+
+
+/* Le logo */
+.container-header-logo{
+    position: relative;
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+    padding: 25px 5px 0 5px;
+    margin-bottom: 20px;
+  
+}
+
+/* Header-logo && strong */
+.header-logo strong{
+    background-color: #dbdfe7;
+    background-color: #fff;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    align-content: center;
+    text-align: center;
+    color: #0b6ba5;
+    font-weight: 700;
+    padding-left: 2px;
+    font-size: 2em;
+    display: block;
+}
+
+/* Le bouton du toggle */
+
+.container-header-logo button{
+    width: 30px;
+    height: 30px;
+    border-radius: 4px;
+    border: none;
+    background-color: #0b6ba5;
+    background-color: #fff;
+    rotate: 90deg;
+}
+
+.container-header-logo button svg{
+    width: 100%;
+    height: 100%;
+    /* fill: #fff; */
+    fill: #0b6ba5;
+}
+
+/* Les liens de navigation */
+header nav{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: calc(100vh - 130px);
+}
+
+.nav-item{
+    list-style: none;
+}
+
+
+.nav-item a{
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.4s ease;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+.nav-item a:hover{
+    color: #000;
+    background: #fff;
+
+    &  svg{
+        fill: #000;
+        transition: 0.4s ease;
+    }
+}
+
+.nav-item a svg{
+    width: 25px;
+    height: 25px;
+
+}
+
+.nav-item a span{
+    font-size: 14px;
+}
+
+
+
+/* Main */
+main{
+    width: calc(100% - 250px);
+    margin-left: 250px;
+    /* padding: 35px 0px 0 0px; */
+    height: 100vh;
+}
+
+.main_content__header{
+    padding: 20px 30px 0 30px;
+    height: 15%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+.main_content__header .main_content__h1{
+    margin-top: 0;
+    font-size: 2.5em;
+}
+
+.btn-profil-link{
+    padding: 6px 13px;
+    color: #0b6ba5;
+    border: solid 2px #0b6ba5;
+    background-color: white;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 4px;
+}
+
+
+form{
+    padding-top: 50px;
+    padding-left: 30px;
+    height: 80%;
+}
+
+.form__div{
+    display: flex;
+    gap: 25px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.form__div label, .form__div input{
+    width: 330px;
+    font-size: 1em;
+}
+
+.form__div input#id_is_active{
+    border: none;
+    outline: none;
+    width: 30px;
+    height: 40px;
+    margin-bottom: 0;
+}
+
+.id_is_active_content{
+    margin-bottom: 0;
+}
+
+
+.form__div label{
+    line-height: 50px;
+    font-size: 1.2em;
+}
+
+.form__div input{
+    padding: 10px 5px;
+    border: none;
+    outline: #000 1px solid ;
+    border-radius: 3px;
+}
+
+
+/* Les boutons */
+.btns{
+    width: 100%;
+    display: flex;
+    gap: 30px;
+    margin-top: 30px;
+    /* margin-bottom: 20px; */
+}
+
+
+
+.main_content__create_btn{
+    padding: 10px 25px;
+    color: #000;
+    color: #fff;
+    
+    font-weight: bold;
+    background-color: #dbdfe7;
+    background-color: #6c757d;
+    border: none;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 1em;
+    cursor: pointer;
+}
+
+a.main_content__create_btn{
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+    outline: solid 1px #dbdfe7;
+}
+
+.save{
+    background-color: #0b6bA6;
+    color: #fff;
+    font-weight: 600;
+    border-radius: 4px;
+}
+
+
+.save:hover{
+    padding: 8px 25px;
+    outline: solid 2px #0b6bA6;
+    background-color: #fff;
+    color: #0b6bA6;
+}

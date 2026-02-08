@@ -1,0 +1,11 @@
+{% extends 'clients/clients_list.html' %}
+
+
+{% block header %}
+    <div class="text-accueil">
+        <h1>Liste des clients</h1>
+
+        <p>{{ nombre_de_clients }} client{{ nombre_de_clients|pluralize }} trouvé{{ nombre_de_clients|pluralize }}</p>
+        <!-- <p>{{ nombre_de_clients }}</strong> client{{ nombre_de_clients|pluralize }} trouvé{{ nombre_de_clients|pluralize }}</p> -->
+    </div>
+{% endblock %}

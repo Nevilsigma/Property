@@ -1,0 +1,330 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="{% static 'propertyApp/js/htmlCanvas.js'%}" defer></script>
+    <style>
+        *{
+            box-sizing: border-box;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .container{
+            width: 100%;
+            height: 100vh;
+            max-height: 100vh;
+            background-color: #dbdfe7;
+            position: relative;
+            position: fixed;
+        }
+
+
+        /* block-rendering-changes */
+        .block-rendering-changes{
+            /* width: 100%; */
+            width: 92%;
+            height: 100%;
+            /* outline: solid; */
+            display: flex;
+            gap: 0 15px;
+        }
+
+
+
+        .infos{
+            width: calc(100% - 50%);
+            height: 100%;
+            position: relative;
+            background-color: #0b6ba5;
+            padding: 0 0 0 10px;
+
+        }
+
+        .statut-block{
+            position: absolute;
+            top: 0;
+            right: 0;
+
+            border-right : 280px solid #fff;
+            border-bottom : 250px solid  transparent;
+            border-left: 0 solid transparent;
+        }
+
+        .statut-text{
+            float: right;
+            position: absolute;
+            top: 8%;
+            right: 1%;
+
+            font-weight: 600;
+            padding-left: 50px;
+            padding-bottom: 100px;
+            padding-right: 30px;
+
+            font-size: 2em;
+            transform: rotate(40deg);
+        }
+
+
+        .infos-text{ 
+            /* padding-left: 15px;  */
+            color: #fff;
+            padding: 0 10px;
+
+        }
+
+        .infos-text h2{
+            margin-top: 30px;
+            width: 250px;
+            font-size: 2.9em;
+        }
+
+        #info-prix{
+            height: 50px; 
+            padding: 10px; 
+            margin: 10px 0 20px;  
+            width: 320px;
+            align-content: center;
+
+            font-size: 1.5em;
+            background-color: #fff; 
+            box-shadow: 0 5px 5px rgb(0, 0, 0);
+        }
+
+
+        .infos-text section h4{
+            font-size: 1.8em;
+            line-height: 35px;
+        }
+
+
+        .infos-text section span{
+            font-size: 1.4em;
+            color: #dbdfe7;
+        }
+
+        /* Les images */
+        .images{
+            height: 100%;
+            padding-top: 2.5px;
+            display: grid;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .image{
+            outline: 2px solid black;
+            border-radius: 10px;
+            width: 317px;
+            height: 317px;
+        }
+
+        .image img{
+            border-radius: 10px;
+            width: 100%;
+            height: 100%;
+        }
+
+
+        .image img{
+            border-radius: 10px;
+            width: 100%;
+            height: 100%;
+        }
+
+        .undo{
+            position: absolute; 
+            right: 3%; 
+            bottom: 5%;
+            padding: 10px;
+            cursor: pointer;
+            border-radius: 8px;
+
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #fff;
+            background-color: #0b6ba5;
+            box-shadow: 0px 2px 8px black;
+            animation: pulse 0.6s linear infinite;
+        }
+
+        .undo svg{
+            fill: #fff;
+            font-weight: bolder;
+        }
+
+        @keyframes pulse {
+            0%{
+                transform:  scale(1.07);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Le block de prévisualisation -->
+        <section class="block-rendering-changes" id="captureElement">
+            <div class="infos">
+                <!-- Le triangle -->
+                <div class="statut-block"></div>
+
+                <!-- Le texte à l'intérieur du triangle -->
+                <span class="statut-text">{{ house.statut|upper  }}</span>
+                
+
+                <div class="infos-text">
+                    <h2>{{ house.title }}</h2>
+
+                    <!-- La ref -->
+                    <section id="info-prix">
+                        <p style="color: #000; font-weight: bold;">Prix : {{ house.price }} FCFA</p>
+                    </section>
+
+
+                    <!-- Etat -->
+                    <section>
+                        <h4>Etat</h4>
+                        <span> {{ house.etat|upper }} </span>
+                    </section>
+
+
+                    <!-- Type de propriété --> 
+                    <section>
+                        <h4>Type de propriété</h4>
+                        <span>{{ house.property_type }}</span>
+                    </section>
+
+
+                    <!-- Prix -->                   
+                    <section>
+                        <h4>Reférence</h4>
+                        <span>{{ house.ref }}</span>
+                    </section>
+
+                    <!-- Superficie -->
+                    <section>
+                        <h4>Superficie</h4>
+                        <span>{{ house.superficie }} m²</span>
+                    </section>
+
+                    <!-- Adresse -->
+                    <section>
+                        <h4>Adresse</h4>
+                        <span>{{ house.adresse }}</span>
+                    </section>
+
+                    <!-- Description -->
+                    <section>
+                        <h4>Description</h4>
+                        <span>{{ house.description }}</span>
+                    </section>
+                </div>
+            </div>
+            <div style="display: flex; padding-right: 15px; gap: 15px;">
+                <div class="images">
+                    <div class="image">
+                        {% if house.image %}
+                            <img src="{{ house.image.url }}" alt="">
+                        {% endif %}
+                    </div>
+                    <div class="image">
+                        {% if house.image2 %}
+                            <img src="{{ house.image2.url }}" alt="">
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="images">
+                    <div class="image">
+                        {% if house.image3 %}
+                            <img src="{{ house.image3.url }}" alt="">
+                        {% endif %} 
+                    </div>
+                    <div class="image">
+                        {% if house.image4 %}
+                        <img src="{{ house.image4.url }}" alt="">
+                    {% endif %}
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <a href="{% url 'propertyApp:preview_house' house.id %}" class="undo" title="Retour vers la prévisualisation">
+            <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000"><path d="M280-200v-80h284q63 0 109.5-40T720-420q0-60-46.5-100T564-560H312l104 104-56 56-200-200 200-200 56 56-104 104h252q97 0 166.5 63T800-420q0 94-69.5 157T564-200H280Z"/></svg>
+        </a>
+    </div>
+
+    
+    <script>
+        
+        let firstBG =  localStorage.getItem('firstBackground');
+        let secondBG =  localStorage.getItem('secondBackground');
+        let firstTxt =  localStorage.getItem('firstText');
+        let statusTxt =  localStorage.getItem('statusText');
+        let statusBG =  localStorage.getItem('fondStatut');
+
+        console.log(firstBG)
+        
+        window.addEventListener('load', function(){
+
+            // J'applique le fond 1
+            document.querySelector('.infos').style.background = firstBG;
+
+
+            // J'applique le fond 2 sur le container, et, le block rendering changes qui contient les 4 images
+            // document.querySelector('.container').style.background = secondBG;
+            document.querySelector('.block-rendering-changes').style.backgroundColor = secondBG;
+
+
+            // J'applique la couleur sur le texte du statut
+            document.querySelector('.statut-text').style.color = statusTxt;
+
+            // J'applique la couleur le container du statut
+            document.querySelector('.statut-block').style.borderRight = statusBG + '280px solid';
+
+            const infoTextTitles = document.querySelectorAll('.infos-text h4')
+            const infoTextSpans = document.querySelectorAll('.infos-text span')
+            document.querySelector('.infos-text h2').style.color = firstTxt;
+            
+            infoTextTitles.forEach((element) => {
+                element.style.color = firstTxt;
+            });
+
+            infoTextSpans.forEach((element) => {
+                element.style.color = firstTxt;
+            });
+
+
+
+            setTimeout(captureImage, 1000)
+        })
+        
+        
+        function captureImage(){
+            // Là, il fait la capture d'écran d'un élément spécifique
+            var captureElement = document.querySelector('#captureElement'); 
+
+            html2canvas(captureElement)
+            .then(canvas => {
+                const a = document.createElement('a');
+                const url = canvas.toDataURL('image/png');
+
+                // imageInfo.toDataURL(profilePicInfo)
+                
+                
+                a.setAttribute('download', 'preview.png');
+                a.setAttribute('href', url);
+                a.click();
+            })
+        }
+
+        localStorage.clear()
+    </script>
+</body>
+</html>

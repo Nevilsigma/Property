@@ -1,0 +1,311 @@
+*, body{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+body{
+    background-color: #dbdfe7;
+}
+
+.container{
+    display: flex;
+}
+
+header{
+    width: 240px;
+    height:100vh;
+    
+    position: fixed;
+    top: 0;
+    z-index: 2;
+    background-color:#0b6ba5;
+    padding: 0px 20px;
+}
+
+
+/* Le logo */
+.container-header-logo{
+    position: relative;
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+    padding: 25px 5px 0 5px;
+    margin-bottom: 20px;
+
+}
+
+/* Header-logo && strong */
+.header-logo strong{
+    background-color: #dbdfe7;
+    background-color: #fff;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    align-content: center;
+    text-align: center;
+    color: #0b6ba5;
+    font-weight: 700;
+    padding-left: 2px;
+    font-size: 2em;
+    display: block;
+}
+
+/* Le bouton du toggle */
+
+.container-header-logo button{
+    width: 30px;
+    height: 30px;
+    border-radius: 4px;
+    border: none;
+    background-color: #0b6ba5;
+    background-color: #fff;
+    rotate: 90deg;
+}
+
+.container-header-logo button svg{
+    width: 100%;
+    height: 100%;
+    /* fill: #fff; */
+    fill: #0b6ba5;
+}
+
+/* Les liens de navigation */
+header nav{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: calc(100vh - 110px);
+}
+
+.nav-item{
+    list-style: none;
+}
+
+
+.nav-item a{
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.4s ease;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+.nav-item a:hover{
+    color: #000;
+    background: #fff;
+
+    &  svg{
+        fill: #000;
+        transition: 0.4s ease;
+    }
+}
+
+.nav-item a svg{
+    width: 25px;
+    height: 25px;
+
+}
+
+.nav-item a span{
+    font-size: 14px;
+}
+
+
+/* Main */
+main{
+    width: calc(100% - 240px);
+    margin-left: 240px;
+    padding: 0 25px 0 20px;
+    /* position: fixed; */
+}
+
+.main_content__header{
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 30px;
+}
+
+
+.main_content__header .main_content__h1{
+    margin-top: 0;
+    font-size: 2.5em;
+}
+
+.btn-profil-link{
+    margin-top: 20px;
+    background: #0b6ba5;
+    border-radius: 4px;
+    color: white;
+
+    padding: 8px 15px;
+    text-align: center;
+    align-content: center;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.btn-profil-link:hover{
+    padding: 6px 13px;
+    color: #0b6ba5;
+    border: solid 2px #0b6ba5;
+    background-color: white;
+}
+
+.btn-profil-link:nth-child(2){
+    padding: 6px 13px;
+    color: #0b6ba5;
+    border: solid 2px #0b6ba5;
+    background-color: white;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 4px;
+}
+
+
+
+
+/* Le formulaire qui permet de rechercher un membre */
+.search_member{
+    display: flex; 
+    align-items: center; 
+    height: 80px;
+    margin-bottom: 30px;
+    gap: 20px;
+    /* background-color: red; */
+}
+
+.form-content{
+    display: flex;
+}
+
+.search_member .form-content input{
+    border: none;
+    outline: none;
+    border-top-left-radius: 50px;
+    border-bottom-left-radius: 50px;
+    padding: 8px 15px;
+}
+
+.search_member .form-content button{
+    border: none;
+    border-top-right-radius: 50px;
+    border-bottom-right-radius: 50px;
+    padding: 4px 10px;
+    background-color: #fff;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.search_member div a{
+    background-color: #6c757d;
+    color: #fff;
+    text-decoration: none;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+
+/* La liste des Membres */
+
+/*
+* je met les .labels et .membre en display : grid
+*/
+.labels, .membre{
+    display: grid;
+    align-items: center;
+    grid-template-columns: 80px 250px 150px 250px 240px 95px;
+}
+
+/* Les .labels */
+.labels{
+    margin-bottom: 10px;
+}
+
+.labels label{
+    padding-left: 15px;
+}
+
+/* .labels_id{
+    padding-left: 15px;
+} */
+
+
+.membres{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.membre{
+    background-color: #0b6ba5;
+    background-color: #fff;
+    line-height: 18px;
+    height: 85px;
+}
+
+.membre .id-membre{
+    text-align: center;
+}
+
+.membre p{
+    padding-right: 15px;
+}
+
+
+
+
+
+
+
+
+/* La pagination */
+.pagination{
+    width: 100%;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 30px;
+    margin-bottom: 10px;
+    /* background-color: red; */
+}
+
+.pagination ul{
+    display: flex; 
+    justify-content: center; 
+    /* gap: 15px; */
+}
+
+.pagination ul .page-item{
+    list-style: none;
+    border: #000 1px solid;
+    padding: 5px 10px;
+    text-decoration: none;
+    background-color: #fff;
+    font-weight: 600;
+}
+
+.pagination ul .page-item:nth-child(1){
+    border-right: none;
+}
+
+.pagination ul .page-item:nth-child(3){
+    border-left: none;
+}
+
+.page-item-content{
+    color: #0b6ba5;
+}
+
+

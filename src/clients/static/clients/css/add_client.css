@@ -1,0 +1,156 @@
+.second-container .header .nav{
+    padding-left: 0;
+}
+
+/* Le formulaire */
+form{
+    padding-top: 30px;
+    padding-left: 30px;
+    padding-right: 30px;
+}
+
+/* form content */
+.form-content{
+    display: flex;
+    /* flex-wrap: wrap; */
+    /* flex-direction: column; */
+    gap: 38px;
+}
+
+
+/* form__section */
+.form__section{
+    display: grid; 
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 20px;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.form__section label, .form__section input, .form__section select{
+    width: 280px;
+    font-size: 1em;
+}
+
+.form__section input#id_contract_image, .form__section input.is_active{
+    border: none;
+    outline: none;
+    width: 280px;
+    height: 40px;
+    margin-bottom: 0;
+}
+
+.form__section span{
+    width: 280px;
+    display: block;
+}
+
+
+
+.form__section label{
+    line-height: 35px;
+    font-size: 1.2em;
+}
+
+.form__section input{
+    padding: 10px 5px;
+    border: none;
+    outline: #000 1px solid ;
+    border-radius: 3px;
+}
+
+
+.form__section select{
+    padding: 10px 5px;
+    height: 40px;
+    border-radius: 3px;
+    background-color: #fff;
+}
+
+/* Les images */
+div.insertion{
+    width: 250px;
+    height: 230px; 
+    border: dashed 2px black;
+    border-radius: 10px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding-bottom: 10px;
+    position: relative;
+}
+
+.insertion p{
+    text-align: center;
+    margin: 10px 0;
+}
+
+
+
+.insertion img{
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    border-radius: 10px;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 1;
+}
+
+.insertion input[type=file]{
+    opacity: 0;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    /* z-index: 1; */
+}
+
+
+
+/* Les boutons */
+.btns{
+    margin-top: 20px;
+    width: 100%;
+    display: flex;
+    /* padding-left: 20px; */
+    gap: 30px;
+}
+
+.main_content__create_btn{
+    padding: 10px 25px;
+    color: #fff;
+    
+    font-weight: bold;
+    background-color: #6c757d;
+    border: none;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 1em;
+    cursor: pointer;
+}
+
+a.main_content__create_btn{
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.save{
+    background-color: #0b6bA6;
+    color: #fff;
+    font-weight: 600;
+    border-radius: 4px;
+}
+
+.save:hover{
+    padding: 8px 25px;
+    outline: solid 2px #0b6bA6;
+    background-color: #fff;
+    color: #0b6bA6;
+}

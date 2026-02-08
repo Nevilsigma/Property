@@ -1,0 +1,256 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listes des membres</title>
+    <link rel="stylesheet" href="{% static 'account/css/list_members_2.css' %}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="container-header-logo">
+                <div class="header-logo">
+                    <strong>P</strong>
+                </div>
+
+                <!-- <button class="toggle" id="sidebar-toggler">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="40px" viewBox="0 -960 960 960" width="40px" fill="#00"><path d="M560.67-240 320-480.67l240.67-240.66L608-674 414.67-480.67 608-287.33 560.67-240Z"/></svg>
+                </button> -->
+            </div>
+            <nav>
+                <ul class="navigation">
+                    <li class="nav-item">
+                        <a href="{% url 'propertyApp:Home' %}">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e8eaed"><path d="M520-600v-240h320v240H520ZM120-440v-400h320v400H120Zm400 320v-400h320v400H520Zm-400 0v-240h320v240H120Zm80-400h160v-240H200v240Zm400 320h160v-240H600v240Zm0-480h160v-80H600v80ZM200-200h160v-80H200v80Zm160-320Zm240-160Zm0 240ZM360-280Z"/></svg>
+                            <span>Accueil</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="{% url 'account:add_member'%} ">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="30px" viewBox="0 -960 960 960" width="24px" fill="#e8eaed"><path d="M720-400v-120H600v-80h120v-120h80v120h120v80H800v120h-80Zm-360-80q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47ZM40-160v-112q0-34 17.5-62.5T104-378q62-31 126-46.5T360-440q66 0 130 15.5T616-378q29 15 46.5 43.5T680-272v112H40Zm80-80h480v-32q0-11-5.5-20T580-306q-54-27-109-40.5T360-360q-56 0-111 13.5T140-306q-9 5-14.5 14t-5.5 20v32Zm240-320q33 0 56.5-23.5T440-640q0-33-23.5-56.5T360-720q-33 0-56.5 23.5T280-640q0 33 23.5 56.5T360-560Zm0-80Zm0 400Z"/></svg>
+                            <span>Ajouter un membre</span>
+                        </a>
+                    </li>
+                    
+                    <li class="nav-item">
+                        <a href="{% url 'account:list_members' %} ">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="30px" viewBox="0 -960 960 960" width="24px" fill="#e8eaed"><path d="M0-240v-63q0-43 44-70t116-27q13 0 25 .5t23 2.5q-14 21-21 44t-7 48v65H0Zm240 0v-65q0-32 17.5-58.5T307-410q32-20 76.5-30t96.5-10q53 0 97.5 10t76.5 30q32 20 49 46.5t17 58.5v65H240Zm540 0v-65q0-26-6.5-49T754-397q11-2 22.5-2.5t23.5-.5q72 0 116 26.5t44 70.5v63H780Zm-455-80h311q-10-20-55.5-35T480-370q-55 0-100.5 15T325-320ZM160-440q-33 0-56.5-23.5T80-520q0-34 23.5-57t56.5-23q34 0 57 23t23 57q0 33-23 56.5T160-440Zm640 0q-33 0-56.5-23.5T720-520q0-34 23.5-57t56.5-23q34 0 57 23t23 57q0 33-23 56.5T800-440Zm-320-40q-50 0-85-35t-35-85q0-51 35-85.5t85-34.5q51 0 85.5 34.5T600-600q0 50-34.5 85T480-480Zm0-80q17 0 28.5-11.5T520-600q0-17-11.5-28.5T480-640q-17 0-28.5 11.5T440-600q0 17 11.5 28.5T480-560Zm1 240Zm-1-280Z"/></svg>
+                            <span>Listes des membres</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="{% url 'propertyApp:Notifications'%}">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="30px" viewBox="0 -960 960 960" width="30px" fill="#e8eaed"><path d="M160-200v-66.67h80v-296q0-83.66 49.67-149.5Q339.33-778 420-796v-24q0-25 17.5-42.5T480-880q25 0 42.5 17.5T540-820v24q80.67 18 130.33 83.83Q720-646.33 720-562.67v296h80V-200H160Zm320-301.33ZM480-80q-33 0-56.5-23.5T400-160h160q0 33-23.5 56.5T480-80ZM306.67-266.67h346.66v-296q0-72-50.66-122.66Q552-736 480-736t-122.67 50.67q-50.66 50.66-50.66 122.66v296Z"/></svg>
+                            <span>Notifications</span>
+                        </a>
+                    </li>
+                </ul>
+
+
+                <ul class="navigation">
+                        
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e8eaed"><path d="m370-80-16-128q-13-5-24.5-12T307-235l-119 50L78-375l103-78q-1-7-1-13.5v-27q0-6.5 1-13.5L78-585l110-190 119 50q11-8 23-15t24-12l16-128h220l16 128q13 5 24.5 12t22.5 15l119-50 110 190-103 78q1 7 1 13.5v27q0 6.5-2 13.5l103 78-110 190-118-50q-11 8-23 15t-24 12L590-80H370Zm70-80h79l14-106q31-8 57.5-23.5T639-327l99 41 39-68-86-65q5-14 7-29.5t2-31.5q0-16-2-31.5t-7-29.5l86-65-39-68-99 42q-22-23-48.5-38.5T533-694l-13-106h-79l-14 106q-31 8-57.5 23.5T321-633l-99-41-39 68 86 64q-5 15-7 30t-2 32q0 16 2 31t7 30l-86 65 39 68 99-42q22 23 48.5 38.5T427-266l13 106Zm42-180q58 0 99-41t41-99q0-58-41-99t-99-41q-59 0-99.5 41T342-480q0 58 40.5 99t99.5 41Zm-2-140Z"/></svg>
+                            <span class="nav-label">Paramètres</span>
+                        </a>
+                    </li>
+                        
+                    <li class="nav-item">
+                        <a href="{% url 'account:logout' %}" class="nav-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e8eaed"><path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h280v80H200v560h280v80H200Zm440-160-55-58 102-102H360v-80h327L585-622l55-58 200 200-200 200Z"/></svg>
+                            <span class="nav-label">Déconnexion</span>
+                        </a>
+                        <!-- <span class="nav-tooltip">Déconnexion</span> -->
+                    </li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <div class="main_content__header">
+                {% block content__header %}
+                    <div>
+                        <h1 class="main_content__h1">Listes des membres</h1>
+                        <span style="color: #0b6ba5;;">{{ nombre_de_membres}} membres</span>
+                    </div>
+                {% endblock %}
+
+
+                <div class="btn-profil-container">
+                    <a href="{% url 'propertyApp:Home' %}" class="btn-profil-link">Ajouter un membre</a>
+                    <a href="{% url 'account:profil' %}" class="btn-profil-link">Votre profil</a>
+                </div>
+            </div>
+
+
+            <!-- Formulaire de recherche des membres -->
+            <div class="search_member">
+                <form method="get" action="{% url 'account:user_search_result' %}" >
+                    <div class="form-content">
+                        <input type="text" name="full_name" id="full_name"><button><img src="{% static 'propertyApp/images/search.svg' %}" alt=""></button>
+                    </div>
+                </form>
+                <div>
+                    <a href="{% url 'account:list_members' %}">Réinitialiser</a>
+                </div>
+            </div>
+            
+
+            <!-- Les membres -->
+            <div class="members_list">
+                <div class="labels">
+                    <!-- id -->
+                    <div class="labels_id">
+                        <label for="">id</label>
+                    </div>
+
+                    <!-- Nom complet et nationalité -->
+                    <div>
+                        <label for="">Profil</label>
+                    </div>
+
+                    <!-- Job -->
+                    <div>
+                        <label for="">Job</label>
+                    </div>
+
+                    <!-- Adresse -->
+                    <div>
+                        <label for="">Adresse</label>
+                    </div>
+
+                    <!-- Contact -->
+                    <div>
+                        <label for="">Contact</label>
+                    </div>
+
+                    <!-- Actions -->
+                    <div>
+                        <label for="">Actions</label>
+                    </div>
+                </div>
+
+
+                <!-- Les informations de chaque membre de la société -->
+                <div class="membres">
+                    {%for member in members%}
+                        <div class="membre">
+                            <!-- le numéro d'id -->
+                            <div class="id-membre">
+                                <p>{{  member.id }}</p>
+                            </div>
+
+                            <!-- L'image -->
+                            <div class="profil" style="display: flex; align-items: center; gap: 10px;">
+                                {% if member.image %}
+                                    <div style="width:50px; height:50px;"  class="image-container">
+                                        <img style="width:100%; height:100%; border-radius: 100%;" src="{{ member.image.url }}" alt="">
+                                    </div>
+                                {%else%}
+                                    <div>
+                                        <svg style="border: solid; border-radius: 50%;" xmlns="http://www.w3.org/2000/svg" height="50px" viewBox="0 -960 960 960" width="50px" fill="#000"><path d="M480-480q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47ZM160-160v-112q0-34 17.5-62.5T224-378q62-31 126-46.5T480-440q66 0 130 15.5T736-378q29 15 46.5 43.5T800-272v112H160Zm80-80h480v-32q0-11-5.5-20T700-306q-54-27-109-40.5T480-360q-56 0-111 13.5T260-306q-9 5-14.5 14t-5.5 20v32Zm240-320q33 0 56.5-23.5T560-640q0-33-23.5-56.5T480-720q-33 0-56.5 23.5T400-640q0 33 23.5 56.5T480-560Zm0-80Zm0 400Z"/></svg>
+                                    </div>
+                                {%endif%}
+
+                                <div>
+                                <!-- {{member.username}}  -->
+                                    <strong>{{ member.full_name|upper }}</strong>
+        
+                                    <!-- La nationalité -->
+
+                                    {% if member.nationality %}
+                                        <p> {{ member.nationality }} </p>
+                                    {% else %}
+                                        <p></p>
+                                    {% endif %} 
+                                </div>
+                            </div>
+
+
+                            <!-- Le job -->
+                            <div>
+                                <p> {{ member.job }} </p>
+                            </div>
+
+                            <!-- La localisation -->
+                            <div>
+                                <p> {{ member.localisation }} </p>
+                            </div>
+
+                            <!-- Email && téléphone -->
+                            <div>
+                                <!-- email -->
+                                <p> {{ member.email }} </p>
+
+                                <!-- Téléphone -->
+                                {% if member.tel %}
+                                    <p> {{ member.tel }} </p>
+                                {% else %}
+                                    <p></p>
+                                {% endif %} 
+                            </div>
+
+
+                            <!-- Les icones -->
+                            <div class="icones-actions" style="display: flex; gap: 10px; align-items: start;">
+                                <!-- Désactivation -->
+                                <form action="" method="post">
+                                    {% if member.is_active == True %}
+                                        <!-- <span>Actif</span> -->
+                                        <input checked style="width: 16px; height: 17px;" type="checkbox" name="disable_member" id="">
+                                    {% endif %}
+                                </form>
+
+                                <!-- Suppresion -->
+                                <div class="delete-btn" title="Supprimer" id="property-{{property.id}}">
+                                    <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px" fill="#0b6ba5"><path d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"/></svg>
+                                </div>
+
+                                <!-- Modification -->
+                                <div href="#" title="Modifier">
+                                    <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px" fill="#0b6ba5"><path d="M200-200h57l391-391-57-57-391 391v57Zm-80 80v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm640-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/></svg>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- La pagination -->
+            {% block pagination %}
+                <nav class="pagination">
+                    {% if members %}
+                        <ul>
+                            {% if members.has_previous %}
+                                <a class="page-item" href="?page={{ members.previous_page_number }}">
+                                    <span class="page-item-content">
+                                        <span>&laquo;</span>
+                                    </span>
+                                </a>
+                            {% endif %}
+
+                            <a class="page-item">
+                                <span class="page-item-content">Page {{ members.number }} sur {{ members.paginator.num_pages }} </span>
+                            </a>
+
+                            {% if members.has_next %}
+                                <a class="page-item" href="?page={{ members.next_page_number }}">
+                                    <span class="page-item-content">
+                                        <span>&raquo;</span>
+                                    </span>
+                                </a>
+                            {% endif %}
+                        </ul>
+                    {% endif %}
+                </nav>
+            {% endblock %}
+        </main>
+    </div>
+</body>
+</html>

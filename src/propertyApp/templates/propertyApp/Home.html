@@ -1,0 +1,314 @@
+{% extends 'propertyApp/base.html' %}
+{% load static %}
+
+
+
+
+{% block css %} <link rel="stylesheet" href="{% static 'propertyApp/css/Home.css' %}"> {% endblock %}
+
+{% block js %} <script src="{% static 'propertyApp/js/Home.js' %}"></script> {% endblock %}
+
+<!-- La listes des propriétés créer -->
+{% block content %}
+    <section class="property-list" >
+        <div class="property-list-content">
+            {% for property in properties %}
+                <section class="property-item">
+                    <div style="cursor: pointer;" title="Cliquer pour voir les détails" class="property-item-content-1 show-modal-info" id="id-info-{{property.id}}">
+                        <!-- Le triangle -->
+                        {% if property.etat == "disponible" %}
+                            <section class="statut-block disponible"></section>
+
+                            <!-- Le texte à l'intérieur du triangle -->
+                            <span class="statut-text" style="color: #000;">{{ property.statut|upper  }}</span>
+
+
+                        {% elif property.etat == "vendu" %}
+                            <section class="statut-block vendu"></section>
+
+                            <!-- Le texte à l'intérieur du triangle -->
+                            <span class="statut-text" style="color: #fff;">{{ property.etat|upper  }}</span>
+                        {% else %}
+                            <section class="statut-block en-location"></section>
+
+                            <!-- Le texte à l'intérieur du triangle -->
+                            <span class="statut-text en-location" style="color: #fff; font-size: 15px;">{{ property.etat|upper  }}</span>      
+                        {% endif %}
+
+                        <section class="opacity-of-picture"></section>
+                        {% if property.image %}
+                            <img class="picture" src="{{property.image.url}}" alt="">
+                        {% endif %}
+
+                        <p class="price-of-card">{{ property.price }} FCFA</p>
+                    </div>
+                    
+                    <div class="property-item-content-2">
+                        <div>
+                            <section>
+                                <p class="title">{{ property.title }}</p>
+                                <!-- <p class="title">ref : {{ property.ref }}</p> -->
+                            </section>
+                            
+                            <section>
+                                <p>Créer par : <span>{{ property.user.full_name|upper }} </span></p>
+                            </section> 
+    
+                            <section>
+                                <p>
+                                    Le : <span style="text-transform: capitalize;">{{ property.date_added|date:"l d-m-Y"}}</span> 
+                                    <!-- à : <span>{{ property.date_added|date:"H\hi" }}</span> -->
+                                </p>
+                            </section>
+    
+                            {% if property.etat == "en location" %}
+                                <section>
+                                    {% if property.client %}
+                                        <p>Occupé par : <span>{{ property.client|upper }} </span></p>
+                                    {% endif %}
+                                </section>
+                            {% elif property.etat == "vendu" %}
+                                <section>
+                                    {% if property.client %}
+                                        <p>Vendu à : <span>{{ property.client|upper }} </span></p>
+                                    {% endif %}
+                                </section>
+                            {% else %}
+    
+                            {% endif %}
+                        </div>
+                        
+
+                        <section>
+                            <!-- <p>Type: {{ property.get_property_type_display }}</p> -->
+
+
+                            <!-- {% block statut_or_etat %}
+                                <p>Etat: {{ property.etat }}</p>
+                            {% endblock %} -->
+                        </section>
+
+                        <section class="property-icon">
+                            <section>                            
+                                {% if not property.client %}
+                                    <!-- add client -->
+                                    <a href="{% url 'clients:add_client' property.id %}" title="Ajouter un client">
+                                        <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e8eaed"><path d="M720-400v-120H600v-80h120v-120h80v120h120v80H800v120h-80Zm-360-80q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47ZM40-160v-112q0-34 17.5-62.5T104-378q62-31 126-46.5T360-440q66 0 130 15.5T616-378q29 15 46.5 43.5T680-272v112H40Zm80-80h480v-32q0-11-5.5-20T580-306q-54-27-109-40.5T360-360q-56 0-111 13.5T140-306q-9 5-14.5 14t-5.5 20v32Zm240-320q33 0 56.5-23.5T440-640q0-33-23.5-56.5T360-720q-33 0-56.5 23.5T280-640q0 33 23.5 56.5T360-560Zm0-80Zm0 400Z"/></svg>
+                                    </a>
+                                {% else %}
+                                    
+                                    <!-- edit client -->
+                                    <a href="{% url 'clients:edit_client' property.client.id %}" title="Modifier le client">
+                                        <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000"><path d="M480-240Zm-320 80v-112q0-34 17.5-62.5T224-378q62-31 126-46.5T480-440q37 0 73 4.5t72 14.5l-67 68q-20-3-39-5t-39-2q-56 0-111 13.5T260-306q-9 5-14.5 14t-5.5 20v32h240v80H160Zm400 40v-123l221-220q9-9 20-13t22-4q12 0 23 4.5t20 13.5l37 37q8 9 12.5 20t4.5 22q0 11-4 22.5T903-340L683-120H560Zm300-263-37-37 37 37ZM620-180h38l121-122-18-19-19-18-122 121v38Zm141-141-19-18 37 37-18-19ZM480-480q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47Zm0-80q33 0 56.5-23.5T560-640q0-33-23.5-56.5T480-720q-33 0-56.5 23.5T400-640q0 33 23.5 56.5T480-560Zm0-80Z"/></svg>
+                                    </a>
+                                {% endif %}
+                            </section>
+
+
+                            <!-- Les icones de la propriété -->
+                            <section>
+                                <!-- edit -->
+                                <a href="{% url 'propertyApp:edit' property.id %}" title="Modifier la propriété">
+                                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e8eaed"><path d="M200-200h57l391-391-57-57-391 391v57Zm-80 80v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm640-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/></svg>
+                                </a>
+
+                                <!-- delete -->
+                                <a class="delete-btn" title="Supprimer la propriété" id="property-{{property.id}}">
+                                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e8eaed"><path d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"/></svg>
+                                </a>
+
+                                <!-- infos -->
+                                <a title="Infos de la propriété">
+                                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e8eaed"><path d="M440-280h80v-240h-80v240Zm40-320q17 0 28.5-11.5T520-640q0-17-11.5-28.5T480-680q-17 0-28.5 11.5T440-640q0 17 11.5 28.5T480-600Zm0 520q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"/></svg>
+                                </a>
+
+                                <!-- apperçu -->
+                                <a href="{% url 'propertyApp:preview_house' property.id %}" title="Apperçu de la propriété">
+                                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e8eaed"><path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm0-80h560v-480H200v480Zm280-80q-82 0-146.5-44.5T240-440q29-71 93.5-115.5T480-600q82 0 146.5 44.5T720-440q-29 71-93.5 115.5T480-280Zm0-60q56 0 102-26.5t72-73.5q-26-47-72-73.5T480-540q-56 0-102 26.5T306-440q26 47 72 73.5T480-340Zm0-100Zm0 60q25 0 42.5-17.5T540-440q0-25-17.5-42.5T480-500q-25 0-42.5 17.5T420-440q0 25 17.5 42.5T480-380Z"/></svg>
+                                </a>
+
+
+                                <!-- contrat -->
+                                {% if property.client %}
+                                    <!-- <a title="Voir le contrat de la propriété">
+                                        <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#0b6ba5"><path d="M240-80q-50 0-85-35t-35-85v-120h120v-560h600v680q0 50-35 85t-85 35H240Zm480-80q17 0 28.5-11.5T760-200v-600H320v480h360v120q0 17 11.5 28.5T720-160ZM360-600v-80h360v80H360Zm0 120v-80h360v80H360ZM240-160h360v-80H200v40q0 17 11.5 28.5T240-160Zm0 0h-40 400-360Z"/></svg>
+                                    </a> -->
+                                {% endif %}
+
+
+                                <!-- editer contrat -->
+                                <!-- <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#0b6ba5"><path d="M360-600v-80h360v80H360Zm0 120v-80h360v80H360Zm120 320H200h280Zm0 80H240q-50 0-85-35t-35-85v-120h120v-560h600v361q-20-2-40.5 1.5T760-505v-295H320v480h240l-80 80H200v40q0 17 11.5 28.5T240-160h240v80Zm80 0v-123l221-220q9-9 20-13t22-4q12 0 23 4.5t20 13.5l37 37q8 9 12.5 20t4.5 22q0 11-4 22.5T903-300L683-80H560Zm300-263-37-37 37 37ZM620-140h38l121-122-18-19-19-18-122 121v38Zm141-141-19-18 37 37-18-19Z"/></svg> -->
+
+                            
+                            
+                                <!-- delete contrat -->
+                                <!-- <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#0b6ba5"><path d="m760-183-85 84-56-56 84-85-84-85 56-56 85 84 85-84 56 56-84 85 84 85-56 56-85-84ZM240-80q-50 0-85-35t-35-85v-120h120v-560h600v415q-19-7-39-10.5t-41-3.5v-321H320v480h214q-7 19-10.5 39t-3.5 41H200v40q0 17 11.5 28.5T240-160h294q8 23 20 43t28 37H240Zm120-520v-80h360v80H360Zm0 120v-80h360v80H360Zm174 320H200h334Z"/></svg> -->
+                            </section>
+                        </section>
+                    </div>
+                </section>
+            {% empty %}
+                {% block nothing_is_available %}
+                    <!-- <div class="nothing-is-available">
+                        <p>Aucune propriété n'est disponible</p>
+                    </div> -->
+
+                    <div style="grid-column: 1/ span 5;">
+                        <div style="width: 100%; height: 55vh; display: flex; justify-content: center; align-items: center; flex-direction: column;">
+                            <div style="width: 30%;">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500"><g id="freepik--background-simple--inject-186"><path d="M159.46,450.05a190.29,190.29,0,0,0,14.63,13.85H394.73c24.33-23.13,47.36-56.33,67.54-102.22,0,0,35.74-90.49,27.42-169.81s-60.42-142-134.22-155.35S216.07,96.38,133.7,121.76-9,215.16,12.68,306.4,94.9,381.94,159.46,450.05Z" style="fill:#263238"/></g><g id="freepik--Plants--inject-186"><path d="M367.23,163.35c3.21,1.4,11.06,1.22,11.06,1.22s-1.69-5.14-1.83-5.45c-1.73-3.6-7.17-9.55-11.61-9a5.29,5.29,0,0,0-4.24,6.63C361.34,159.87,364.49,162.15,367.23,163.35Z" style="fill:#c2c2c2"/><path d="M446.63,165.07c.06.05,1.42-5.21,1.47-5.55.55-4-.71-11.93-4.74-13.87a5.29,5.29,0,0,0-7.2,3.19c-1.08,3,.29,6.6,1.91,9.11C440,160.89,446.62,165.07,446.63,165.07Z" style="fill:#c2c2c2"/><path d="M470.06,136.63c-4.45-.48-9.73,5.61-11.36,9.26-.14.32-1.77,5.5-1.69,5.5h.1c-.84,1-1.73,2-2.69,3.14-1.73,2.13-3.68,4.56-5.62,7.35a93.18,93.18,0,0,0-5.83,9.29,68.83,68.83,0,0,0-5,11.22.57.57,0,0,0,0,.14c0-1.31,0-5-.07-5.26-.52-4-3.84-11.31-8.24-12.12a5.28,5.28,0,0,0-6.1,5c-.26,3.15,2,6.3,4.25,8.29,2.51,2.24,9.47,4.41,10,4.58a95,95,0,0,0-2.95,12.15c-.42,2.39-.78,4.81-1.1,7.25,0-1.13,0-2.15-.06-2.29-.52-4-3.84-11.31-8.23-12.12a5.29,5.29,0,0,0-6.11,5c-.26,3.15,2,6.3,4.25,8.29s8.16,4,9.73,4.48l-.36,2.81c-.53,4.48-1.05,9-1.69,13.35-.22,1.54-.5,3.05-.77,4.56,0-1,0-1.85-.06-2-.51-4-3.83-11.31-8.23-12.12a5.28,5.28,0,0,0-6.1,5c-.26,3.14,2,6.29,4.25,8.28s7.58,3.79,9.44,4.39c-.33,1.54-.65,3.09-1,4.57-.28,1-.49,2-.83,3s-.64,2-.95,2.94c-.67,1.85-1.35,3.76-2.06,5.54-.47,1.25-.95,2.42-1.43,3.61.24-1.53.65-4.54.66-4.8a20.53,20.53,0,0,0-2.76-10,6.57,6.57,0,0,0-.07-1.17,5.29,5.29,0,0,0-6.47-4.49c-4.32,1.15-7.07,8.74-7.27,12.73,0,.23.14,2.8.27,4.42-.22-.94-.42-1.86-.66-2.82-.45-1.91-1-3.81-1.5-5.85l-.89-3c-.28-1-.7-2-1.05-3-.85-2.33-1.83-4.66-2.87-7,1.67-.4,7.59-1.91,10-3.74s4.87-4.78,4.85-7.94a5.29,5.29,0,0,0-5.71-5.42c-4.45.48-8.31,7.57-9.12,11.48,0,.24-.31,3.11-.42,4.69-.64-1.39-1.27-2.78-2-4.17-2-4-4.13-8-6.24-12-.65-1.22-1.28-2.44-1.92-3.67.6-.13,7.68-1.77,10.34-3.82,2.36-1.81,4.87-4.78,4.85-7.94a5.29,5.29,0,0,0-5.71-5.42c-4.45.48-8.31,7.57-9.12,11.48-.06.29-.43,4.43-.47,5.48-1.4-2.69-2.77-5.39-4-8.11a92.64,92.64,0,0,1-4.36-11.27c.28-.07,7.67-1.75,10.4-3.84,2.36-1.81,4.87-4.78,4.85-7.94a5.29,5.29,0,0,0-5.72-5.42c-4.44.48-8.3,7.57-9.11,11.48-.05.25-.34,3.4-.44,4.9l-.25,0a67.88,67.88,0,0,1-2.28-11.94c-.25-2.22-.36-4.36-.43-6.44,1.41-.17,7.84-1,10.5-2.64s5.38-4.22,5.7-7.36a5.29,5.29,0,0,0-5.09-6c-4.47,0-9.08,6.61-10.31,10.41-.07.21-.52,2.38-.82,4,0-.94-.05-1.91-.05-2.81,0-3.38.22-6.48.44-9.22.13-1.56.28-3,.44-4.28,1.29-.89,6.46-4.54,8.05-7.15s2.83-6.22,1.67-9.16a5.3,5.3,0,0,0-7.29-3c-4,2-5,10-4.36,14,.06.34,1.56,5.56,1.63,5.52l.07-.06c-.17,1.27-.34,2.62-.5,4.1-.27,2.74-.56,5.84-.64,9.24a96.08,96.08,0,0,0,.27,11,68,68,0,0,0,2,12.1s0,.09,0,.14c-.7-1.11-2.77-4.13-3-4.35-2.61-3-9.43-7.32-13.55-5.57a5.29,5.29,0,0,0-2.35,7.52c1.52,2.77,5.17,4.13,8.12,4.57,3.33.48,10.33-1.55,10.89-1.72a92.33,92.33,0,0,0,4.25,11.76c1,2.23,2,4.45,3.07,6.66-.64-.94-1.22-1.77-1.31-1.88-2.61-3-9.44-7.32-13.55-5.57a5.29,5.29,0,0,0-2.35,7.52c1.52,2.77,5.16,4.14,8.11,4.57s9-1.18,10.59-1.63c.42.85.83,1.69,1.25,2.53,2,4,4.07,8.07,6,12.07.66,1.41,1.26,2.83,1.87,4.24-.57-.83-1.06-1.53-1.14-1.62-2.61-3-9.44-7.32-13.55-5.57a5.28,5.28,0,0,0-2.35,7.51c1.52,2.77,5.16,4.14,8.11,4.57s8.42-1,10.31-1.55c.57,1.47,1.16,2.94,1.65,4.38.32,1,.69,1.94.95,2.95s.55,2,.83,3c.46,1.91.94,3.88,1.34,5.75.29,1.31.54,2.55.8,3.81-.65-1.42-2-4.16-2.1-4.37-2.13-3.38-8.22-8.67-12.56-7.56a5.28,5.28,0,0,0-3.45,7.07c1.08,3,4.47,4.87,7.32,5.75,3.15,1,10.1.08,11,0,.41,2.08.8,4.11,1.13,6,.58,3.26,1,6.26,1.42,8.93h2.89c-.46-2.8-1-6-1.7-9.42-.42-2.11-.9-4.35-1.42-6.66a60.11,60.11,0,0,0,6.11-2.87c2.29,2.48,8.16,5.38,8.92,5.75-.8,2-1.6,3.86-2.38,5.64-1.2,2.76-2.35,5.29-3.42,7.56h3.09c.89-2,1.82-4.18,2.77-6.53.82-2,1.66-4.13,2.5-6.34.84.18,7.72,1.58,10.93.85,2.91-.66,6.43-2.3,7.73-5.18a5.28,5.28,0,0,0-2.92-7.31c-4.24-1.43-10.71,3.39-13.08,6.6-.14.19-1.43,2.42-2.22,3.84.34-.91.68-1.78,1-2.72.68-1.84,1.3-3.7,2-5.7.29-1,.59-2,.88-3s.53-2.06.8-3.1c.58-2.42,1-4.9,1.46-7.41,1.61.59,7.38,2.6,10.37,2.39s6.71-1.31,8.43-4a5.29,5.29,0,0,0-1.78-7.68c-4-2-11.1,1.73-13.93,4.55-.17.18-2,2.43-2.94,3.68.23-1.51.48-3,.67-4.55.55-4.44,1-8.94,1.41-13.43.13-1.38.28-2.75.42-4.12.58.21,7.38,2.75,10.73,2.51,3-.21,6.71-1.3,8.43-4a5.28,5.28,0,0,0-1.78-7.67c-4-2.05-11.1,1.73-13.93,4.55-.21.21-2.8,3.45-3.42,4.31.32-3,.66-6,1.13-9a93.18,93.18,0,0,1,2.57-11.81c.27.1,7.36,2.78,10.79,2.53,3-.2,6.71-1.3,8.43-3.94a5.29,5.29,0,0,0-1.78-7.68c-4-2-11.1,1.73-13.93,4.55-.18.18-2.16,2.65-3.07,3.85l-.23-.12a68.9,68.9,0,0,1,4.69-11.22c1-2,2.1-3.83,3.2-5.6,1.27.63,7.1,3.46,10.21,3.59s6.81-.56,8.81-3a5.29,5.29,0,0,0-.92-7.82c-3.73-2.47-11.22.5-14.35,3-.17.13-1.74,1.7-2.87,2.86.51-.79,1-1.62,1.51-2.37,1.87-2.82,3.76-5.28,5.45-7.45,1-1.23,1.87-2.32,2.73-3.33,1.57,0,7.89-.22,10.66-1.51s5.79-3.64,6.44-6.73A5.29,5.29,0,0,0,470.06,136.63Z" style="fill:#c2c2c2"/><path d="M23.26,235.89c3.21,1.4,11.06,1.22,11.06,1.22s-1.69-5.13-1.83-5.45c-1.73-3.6-7.17-9.55-11.61-8.95a5.29,5.29,0,0,0-4.24,6.63C17.37,232.41,20.52,234.69,23.26,235.89Z" style="fill:#c2c2c2"/><path d="M102.66,237.62c.06,0,1.42-5.22,1.47-5.56.55-4-.71-11.92-4.74-13.87a5.29,5.29,0,0,0-7.2,3.19c-1.08,3,.29,6.61,1.91,9.11C96,233.43,102.65,237.61,102.66,237.62Z" style="fill:#c2c2c2"/><path d="M126.09,209.17c-4.45-.48-9.73,5.61-11.36,9.26-.14.32-1.77,5.5-1.69,5.5h.1c-.84.95-1.73,2-2.69,3.14-1.73,2.14-3.68,4.57-5.62,7.35A95,95,0,0,0,99,243.71a68.83,68.83,0,0,0-5,11.22.57.57,0,0,0,0,.14c0-1.31,0-5-.07-5.26-.52-4-3.84-11.31-8.24-12.12a5.29,5.29,0,0,0-6.1,5c-.26,3.14,2,6.29,4.25,8.28,2.51,2.24,9.47,4.41,10,4.58a95.36,95.36,0,0,0-2.95,12.15c-.42,2.39-.78,4.82-1.1,7.25,0-1.13,0-2.15-.06-2.29-.52-4-3.84-11.31-8.23-12.12a5.3,5.3,0,0,0-6.11,5c-.26,3.14,2,6.29,4.25,8.28s8.16,4,9.73,4.49l-.36,2.8c-.53,4.49-1,9-1.69,13.35-.22,1.54-.5,3.05-.77,4.57,0-1,0-1.86-.06-2-.51-4-3.83-11.31-8.23-12.12a5.29,5.29,0,0,0-6.1,5c-.26,3.14,2,6.29,4.25,8.28s7.58,3.79,9.44,4.39c-.33,1.55-.65,3.09-1,4.57-.28,1-.49,2-.83,3s-.64,2-.95,2.94c-.67,1.85-1.35,3.76-2.06,5.54-.47,1.25-1,2.43-1.43,3.61.24-1.53.65-4.54.66-4.8a20.5,20.5,0,0,0-2.76-10,6.62,6.62,0,0,0-.07-1.18,5.3,5.3,0,0,0-6.47-4.49c-4.32,1.16-7.07,8.74-7.27,12.73,0,.23.14,2.8.27,4.42-.22-.94-.42-1.86-.66-2.82-.45-1.91-1-3.81-1.5-5.85l-.89-2.95c-.28-1-.7-2-1-3-.85-2.33-1.83-4.66-2.87-7,1.67-.4,7.59-1.91,10-3.74s4.87-4.78,4.85-7.94a5.29,5.29,0,0,0-5.71-5.42c-4.45.49-8.31,7.57-9.12,11.48,0,.24-.31,3.11-.42,4.7-.64-1.4-1.27-2.79-1.95-4.17-2-4-4.13-8-6.24-12-.65-1.23-1.28-2.45-1.92-3.67.6-.14,7.68-1.78,10.34-3.82,2.36-1.82,4.87-4.79,4.85-7.95a5.29,5.29,0,0,0-5.71-5.42c-4.45.49-8.31,7.57-9.12,11.48-.06.3-.43,4.43-.47,5.48-1.4-2.69-2.77-5.39-4-8.11a92,92,0,0,1-4.36-11.27c.28-.06,7.67-1.74,10.4-3.84,2.36-1.81,4.87-4.78,4.85-7.94a5.29,5.29,0,0,0-5.72-5.42c-4.44.48-8.3,7.57-9.11,11.48,0,.26-.34,3.41-.44,4.91l-.25,0a67.7,67.7,0,0,1-2.28-11.94c-.25-2.22-.36-4.36-.43-6.44,1.41-.17,7.84-1,10.5-2.64s5.38-4.22,5.7-7.36a5.29,5.29,0,0,0-5.09-6c-4.47,0-9.08,6.61-10.31,10.41-.07.21-.52,2.38-.82,4,0-.94,0-1.91,0-2.81,0-3.38.22-6.48.44-9.22.13-1.56.28-3,.44-4.27,1.29-.89,6.46-4.55,8-7.16s2.83-6.22,1.67-9.15a5.3,5.3,0,0,0-7.29-3c-4,2.06-5,10-4.36,14,.06.34,1.56,5.57,1.63,5.52l.07-.05c-.17,1.26-.34,2.61-.5,4.09-.27,2.75-.56,5.85-.64,9.24a96.08,96.08,0,0,0,.27,11,68,68,0,0,0,2,12.1c0,.05,0,.09,0,.14-.7-1.11-2.77-4.13-3-4.35-2.61-3-9.43-7.31-13.55-5.57a5.29,5.29,0,0,0-2.35,7.52c1.52,2.77,5.17,4.14,8.12,4.57,3.33.48,10.33-1.55,10.89-1.71a92.76,92.76,0,0,0,4.25,11.75c1,2.23,2,4.45,3.07,6.66-.64-.93-1.22-1.77-1.31-1.87-2.61-3-9.44-7.32-13.55-5.58A5.29,5.29,0,0,0,27,275.4c1.52,2.77,5.16,4.14,8.11,4.57s9-1.18,10.59-1.63l1.25,2.54c2,4,4.07,8.06,6,12.06.66,1.42,1.26,2.83,1.87,4.24-.57-.83-1.06-1.52-1.14-1.62-2.61-3-9.44-7.32-13.55-5.57a5.29,5.29,0,0,0-2.35,7.52c1.52,2.76,5.16,4.13,8.11,4.56s8.42-1,10.31-1.54c.57,1.46,1.16,2.93,1.65,4.38.32,1,.69,1.93.95,2.94s.55,2,.83,3c.46,1.91.94,3.88,1.34,5.76.29,1.3.54,2.54.8,3.8-.65-1.41-2-4.15-2.1-4.37-2.13-3.38-8.22-8.66-12.56-7.56a5.29,5.29,0,0,0-3.45,7.08c1.08,3,4.47,4.87,7.32,5.74,3.15,1,10.1.08,11,0,.41,2.08.8,4.11,1.13,6,.58,3.26,1,6.26,1.42,8.93h2.89c-.46-2.8-1-6-1.7-9.41-.42-2.11-.9-4.36-1.42-6.67a55.77,55.77,0,0,0,6.11-2.87c2.29,2.48,8.16,5.38,8.92,5.75-.8,2-1.6,3.86-2.38,5.64-1.2,2.77-2.35,5.29-3.42,7.56h3.09c.89-2,1.82-4.18,2.77-6.53.82-2,1.66-4.13,2.5-6.34.84.18,7.72,1.58,10.93.85,2.91-.65,6.43-2.3,7.73-5.18a5.28,5.28,0,0,0-2.92-7.31c-4.24-1.42-10.71,3.39-13.08,6.6-.14.19-1.43,2.42-2.22,3.84.34-.91.68-1.78,1-2.72.68-1.84,1.3-3.7,2-5.7.29-1,.59-2,.88-3s.53-2.06.8-3.1c.58-2.42,1-4.9,1.46-7.41,1.61.59,7.38,2.6,10.37,2.39s6.71-1.3,8.43-3.95a5.28,5.28,0,0,0-1.78-7.67c-4-2.05-11.1,1.73-13.93,4.54-.17.18-2,2.43-2.94,3.68.23-1.51.48-3,.67-4.55.55-4.43,1-8.94,1.41-13.43.13-1.38.28-2.75.42-4.12.58.22,7.38,2.75,10.73,2.51,3-.2,6.71-1.3,8.43-3.94a5.29,5.29,0,0,0-1.78-7.68c-4-2.05-11.1,1.73-13.93,4.55-.21.21-2.8,3.45-3.42,4.31.32-3,.66-6,1.13-9a93.56,93.56,0,0,1,2.57-11.81c.27.1,7.36,2.78,10.79,2.54,3-.21,6.71-1.31,8.43-4a5.28,5.28,0,0,0-1.78-7.67c-4-2.05-11.1,1.72-13.93,4.54-.18.19-2.16,2.65-3.07,3.85l-.23-.12a68.42,68.42,0,0,1,4.69-11.21c1-2,2.1-3.84,3.2-5.61,1.27.63,7.1,3.47,10.21,3.59s6.81-.56,8.81-3a5.29,5.29,0,0,0-.92-7.82c-3.73-2.47-11.22.5-14.35,3-.17.14-1.74,1.7-2.87,2.86.51-.79,1-1.62,1.51-2.37,1.87-2.82,3.76-5.28,5.45-7.45,1-1.22,1.87-2.31,2.73-3.32,1.57,0,7.89-.22,10.66-1.52s5.79-3.64,6.44-6.72A5.29,5.29,0,0,0,126.09,209.17Z" style="fill:#c2c2c2"/></g><g id="freepik--Device--inject-186"><path d="M66.26,192.47h375a10.46,10.46,0,0,1,10.46,10.46v246.5a0,0,0,0,1,0,0H55.81a0,0,0,0,1,0,0V202.92A10.46,10.46,0,0,1,66.26,192.47Z" style="fill:#fff;stroke:#263238;stroke-linecap:round;stroke-linejoin:round"/><rect x="71.87" y="212.54" width="363.76" height="205.57" style="fill:none;stroke:#263238;stroke-linecap:round;stroke-linejoin:round"/><rect x="118.62" y="437.06" width="272.07" height="13.4" style="fill:#263238;stroke:#263238;stroke-linecap:round;stroke-linejoin:round"/><rect x="118.62" y="443.51" width="272.07" height="6.95" style="fill:#fff;stroke:#263238;stroke-linecap:round;stroke-linejoin:round"/><path d="M23.79,458.4s4.47,5.47,17.88,9.93h426s9.93-2.48,14.4-9.43Z" style="fill:#263238;stroke:#263238;stroke-linecap:round;stroke-linejoin:round"/><rect x="22.89" y="448.62" width="460.11" height="10.44" rx="1.89" style="fill:#fff;stroke:#263238;stroke-linecap:round;stroke-linejoin:round"/><path d="M257.14,200.24a3.48,3.48,0,1,0-3.48,3.47A3.48,3.48,0,0,0,257.14,200.24Z" style="fill:#fff;stroke:#263238;stroke-linecap:round;stroke-linejoin:round"/><line x1="10" y1="468.33" x2="497" y2="468.33" style="fill:none;stroke:#263238;stroke-linecap:round;stroke-linejoin:round"/></g><g id="freepik--Cone--inject-186"><path d="M99.24,357.75,71.92,462.12h60.93L105.53,357.75A3.23,3.23,0,0,0,99.24,357.75Z" style="fill:#92E3A9;stroke:#263238;stroke-linecap:round;stroke-linejoin:round"/><polygon points="71.92 462.12 121.56 462.12 96.74 367.29 71.92 462.12" style="fill:#263238;stroke:#263238;stroke-linecap:round;stroke-linejoin:round"/><rect x="59" y="459.83" width="84" height="8.51" rx="4" style="fill:#92E3A9;stroke:#263238;stroke-linecap:round;stroke-linejoin:round"/><rect x="59" y="459.83" width="57.99" height="8.51" rx="4" style="fill:#263238;stroke:#263238;stroke-linecap:round;stroke-linejoin:round"/><polygon points="82.82 420.49 121.95 420.49 117.22 402.41 87.55 402.41 82.82 420.49" style="fill:#fff;stroke:#263238;stroke-linecap:round;stroke-linejoin:round"/><polygon points="82.82 420.49 110.67 420.49 105.94 402.41 87.55 402.41 82.82 420.49" style="fill:#bababa;stroke:#263238;stroke-linecap:round;stroke-linejoin:round"/></g><g id="freepik--Lamp--inject-186"><circle cx="253.88" cy="132.67" r="8.77" transform="translate(-19.45 218.38) rotate(-45)" style="fill:#fff;stroke:#263238;stroke-linecap:round;stroke-linejoin:round"/><line x1="254.13" y1="61.84" x2="254.13" y2="20.87" style="fill:none;stroke:#263238;stroke-linecap:round;stroke-linejoin:round;stroke-width:2px"/><line x1="254.13" y1="88.9" x2="254.13" y2="61.84" style="fill:none;stroke:gray;stroke-miterlimit:10;stroke-width:2px"/><polygon points="240.54 88.9 213.47 135.8 294.23 135.8 267.15 88.9 240.54 88.9" style="fill:#92E3A9;stroke:#263238;stroke-miterlimit:10;stroke-width:0.9727319999999999px"/><polygon points="243.26 88.9 221.71 135.8 285.99 135.8 264.44 88.9 243.26 88.9" style="fill:#263238;stroke:#263238;stroke-linecap:round;stroke-linejoin:round"/></g><g id="freepik--Shade--inject-186"><path d="M179.69,192.47H66.26a10.45,10.45,0,0,0-10.45,10.45V401Z" style="fill:gray;stroke:#263238;stroke-miterlimit:10"/><path d="M327.8,192.47H441.23a10.45,10.45,0,0,1,10.45,10.45V401.61Z" style="fill:gray;stroke:#263238;stroke-miterlimit:10"/><line x1="179.69" y1="192.47" x2="55.81" y2="401.03" style="fill:none;stroke:#263238;stroke-linecap:round;stroke-linejoin:round"/><line x1="327.8" y1="192.47" x2="451.68" y2="401.61" style="fill:none;stroke:#263238;stroke-linecap:round;stroke-linejoin:round"/><polyline points="71.87 374.31 71.87 212.54 167.31 212.54" style="fill:none;stroke:#263238;stroke-linecap:round;stroke-linejoin:round"/><polyline points="339.91 212.54 435.62 212.54 435.62 375.13" style="fill:none;stroke:#263238;stroke-linecap:round;stroke-linejoin:round"/><polyline points="327.8 192.47 294.23 135.8 213.47 135.8 179.69 192.47" style="fill:#fff;fill-opacity:0.3;stroke:#263238;stroke-miterlimit:10"/></g></svg>
+                            </div>
+                            <h2 style="font-size: 2.5rem; font-style: italic; font-weight: 400;">Aucune Propriété n'est disponible</h2>
+                        </div>
+                    </div>
+                {% endblock %}
+            {% endfor %}
+
+
+            <div class="opacity-of-container"></div>
+
+
+            <!-- Le pop de suppression -->
+            {% for property in properties %}
+                <div class="modal-delete property-{{property.id}}">
+                    <section>
+                        <div class="modal-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="#e8eaed"><path d="m40-120 440-760 440 760H40Zm104-60h672L480-760 144-180Zm340.18-57q12.82 0 21.32-8.68 8.5-8.67 8.5-21.5 0-12.82-8.68-21.32-8.67-8.5-21.5-8.5-12.82 0-21.32 8.68-8.5 8.67-8.5 21.5 0 12.82 8.68 21.32 8.67 8.5 21.5 8.5ZM454-348h60v-224h-60v224Zm26-122Z"/></svg>
+                        </div>
+
+                        <div class="modal-text">
+                            <strong class="warning">Attention !!</strong>
+                            <!-- <h1>Suppression de la propriété</h1> -->
+                            <p>Êtes-vous sûr de vouloir supprimer la propriété <strong>"{{ property.title }}"</strong> ?</p>
+            
+            
+                            <form method="post" action="{% url 'propertyApp:delete' property.pk %}">
+                                {% csrf_token %}
+                                <div style="cursor: pointer;" class="cancel">Non, annuler</div>
+                                <button class="yes-delete" type="submit">Oui, supprimer</button>
+                            </form>
+                        </div>
+                    </section>
+                </div>
+            {% endfor %}
+
+
+            <!-- Avec cette syntaxe, il affiche toute les propriétés -->
+
+
+            <!-- Le pop des détails -->
+            {% for property in properties %}
+                <div class="modal id-info-{{property.id}}">
+                    <div class="close-modal-info-icon ">
+                        <div title="Fermer le modal">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" style="fill: #0b6ba5; transform: msFilter;"><path d="M20 3H4c-1.103 0-2 .897-2 2v14c0 1.103.897 2 2 2h16c1.103 0 2-.897 2-2V5c0-1.103-.897-2-2-2zM4 19V7h16l.001 12H4z"></path><path d="m15.707 10.707-1.414-1.414L12 11.586 9.707 9.293l-1.414 1.414L10.586 13l-2.293 2.293 1.414 1.414L12 14.414l2.293 2.293 1.414-1.414L13.414 13z"></path></svg>
+                        </div>
+                    </div>
+                    <section class="modal-info">
+                        <div class="infos-text"> 
+                            <strong>{{ property.title|upper }}</strong>
+
+                            <div class="property-icon" >
+                                <!-- icone de modification de la propriété -->
+                                <a href="{% url 'propertyApp:edit' property.id %}" title="Modifier">
+                                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e8eaed"><path d="M200-200h57l391-391-57-57-391 391v57Zm-80 80v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm640-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/></svg>
+                                </a>
+
+
+                                <!-- L'icone de prévisualisation -->
+                                <a href="{% url 'propertyApp:preview_house' property.id %}" title="Apperçu">
+                                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e8eaed"><path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm0-80h560v-480H200v480Zm280-80q-82 0-146.5-44.5T240-440q29-71 93.5-115.5T480-600q82 0 146.5 44.5T720-440q-29 71-93.5 115.5T480-280Zm0-60q56 0 102-26.5t72-73.5q-26-47-72-73.5T480-540q-56 0-102 26.5T306-440q26 47 72 73.5T480-340Zm0-100Zm0 60q25 0 42.5-17.5T540-440q0-25-17.5-42.5T480-500q-25 0-42.5 17.5T420-440q0 25 17.5 42.5T480-380Z"/></svg>
+                                </a>
+                            </div>
+
+                            <div class="value">
+                                <!-- La ref -->
+                                <section>
+                                    <h2>ref</h2>
+                                    <p>{{ property.ref }}</p>
+                                </section>
+
+                                <!-- Statut -->
+                                {% if property.etat == "disponible" %}
+                                    <section>
+                                        <h2>statut</h2>
+                                        <p>{{ property.statut  }}</p>
+                                    </section>
+                                {% endif %}
+
+                                <!-- Etat de la propriété -->
+                                <section>
+                                    <h2>etat de la propriété</h2>
+                                    <p> {{ property.etat }} </p>
+                                </section>
+
+
+                                {% if property.etat == "en location" %}
+                                    <section>
+                                        <h2>Louer par</h2>
+                                        <p>{{ property.client }}</p>
+                                    </section>
+                                {% elif property.etat == "vendu" %}
+                                    <section>
+                                        <h2>Vendu à </h2>
+                                        <p>{{ property.client }}</p>
+                                    </section>
+                                {% endif %}
+
+                                <!-- Type de propriété  -->
+                                <section>
+                                    <h2>type de propriété</h2>
+                                    <p>{{ property.property_type }}</p>
+                                </section>
+
+                                <!-- Prix -->
+                                <section>
+                                    <h2>Prix</h2>
+                                    <p>{{ property.price }} FCFA</p>
+                                </section>
+
+                                <!-- Superficie -->
+                                <section>
+                                    <h2>Superficie</h2>
+                                    <p>{{ property.superficie }} m²</p>
+                                </section>
+
+                                <!-- Adresse -->
+                                <section>
+                                    <h2>adresse</h2>
+                                    <p>{{ property.adresse }}</p>
+                                </section>
+
+                                <!-- Description -->
+                                <section>
+                                    <h2>description</h2>
+                                    <!-- <p style=" height: 150px; line-height: 25px; overflow-y: scroll;"></p> -->
+                                    <p>{{ property.description }}</p>
+                                </section>
+                            </div>
+                        </div>
+
+                        <!-- Les images -->
+                        <div class="images-container">
+                            {% if property.image %}
+                                <img class="image" src="{{ property.image.url }}" alt="" id="profile-pic">  
+                            {% endif %} 
+
+                            {% if property.image2 %}
+                                <img class="image" src="{{ property.image2.url }}" alt="" id="profile-pic2">  
+                            {% endif %} 
+
+                            {% if property.image3 %}
+                                <img class="image" src="{{ property.image3.url }}" alt="" id="profile-pic3">  
+                            {% endif %} 
+
+                            {% if property.image4 %}
+                                <img class="image" src="{{ property.image4.url }}" alt="" id="profile-pic4">  
+                            {% endif %} 
+                        </div>
+                    </section>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}

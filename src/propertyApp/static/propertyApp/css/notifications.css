@@ -1,0 +1,286 @@
+.content-notifs, .categories{
+    padding-left: 35px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    width: 100%;
+}
+
+/* form{
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+} */
+
+.notification{
+    width: 99%;
+    height: 60px;
+    cursor: pointer;
+    padding: 0 15px;
+    font-size: 1.1rem;
+
+    display: grid;
+    grid-template-columns: 30px 1fr 30px;
+    align-items: center;
+
+    /* display: flex;
+    align-items: center; */
+    gap: 5px;
+    
+    border-radius: 5px;
+    background-color: #fff;
+    border-bottom: #dfdfdf93 1px solid;
+}
+
+
+.notification:hover{
+    box-shadow: 0 0px 0px 3px #dfdfdf93;
+    /* box-shadow: 0 0px 0px 1px rgba(17, 17, 17, 0.576); */
+    transform: translateY(-2px);
+    transition: 0.2s ease-in-out;
+    border-bottom: #0b6ba5 1px solid;
+    border-bottom: #007bff 1px solid;
+    border-color: transparent;
+
+    .svg_container{
+        /* background-color: rgba(255, 0, 0, 0.404); */
+        display: flex;
+    }
+}
+
+/* .notification span, .notification svg, .notification a{
+    outline: solid;
+} */
+
+
+.svg_container{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 0, 0, 0.404);
+    background-color: rgba(11, 106, 165, 0.397);
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: none;
+}
+
+.content-notifs div.notification:last-child{
+    border-bottom: none;
+}
+
+
+/* No property availables */
+.content-notifs section.nothing-is-available{
+    background: transparent;
+    width: calc(100vw - 150px);
+    height: 60vh;
+    font-size: 4em;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.selected-all{
+    cursor: pointer;
+    width: 24px;
+    height: 20px;
+}
+
+.selected-all svg{
+    width: 100%;
+    height: 100%;
+}
+
+
+/* Is_favorite__star__icon */
+.first_star_icon.hide, .second_star_icon.hide{
+    display: none;
+}
+
+
+/* Le boutton qui supprime plusieurs notification en même temps */
+.del_one_notif_modal.hide, .modal_del_multi_notif.hide{
+    display: none;
+}
+/* Le boutton qui supprime une notification */
+.btn_delete_single_notification, .btn_delete_multiple_notifications{
+    cursor: pointer;
+}
+
+
+/* Le modal qui permet de supprimer plusieurs notifs en même temps */
+.modal_del_multi_notif, .del_one_notif_modal{
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 430px;
+    height: 280px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0px 0px 3px #dfdfdf93;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* justify-content: center; */
+    gap: 20px;
+    /* padding: 20px 10px 20px 10px; */
+}
+
+.modal-icon{
+    width: 100%;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+.modal_del_multi_notif .warning, .del_one_notif_modal .warning{
+    text-align: center;
+    padding-top: 20px;
+    font-size: 20px;
+    text-transform: uppercase;
+    color: #0b6ba5;
+}
+
+.modal_del_multi_notif div, .del_one_notif_modal div{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+}
+
+.modal_del_multi_notif button, .del_one_notif_modal button{
+    padding: 7px 20px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    background-color: #007bff;
+    background-color: #0b6ba5;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button.btn_cancel_multiple_notifications, button.btn_cancel_del_one_notif{
+    background-color: #dbdfe7;
+    color: #000;
+    outline: solid black 1px;
+}
+
+
+
+.zone_sombre{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    /* background-color: rgba(0, 0, 0, 0.5); */
+    background-color: rgba(0, 0, 0, 0.7);
+
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.zone_sombre.hide{
+    display: none;
+}
+
+
+/* .btn_delete_single_notification_container button{
+    width: 24px;
+    height: 20px;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+} */
+
+
+
+input[type="checkbox"]{
+    width: 24px;
+    height: 20px;
+    cursor: pointer;
+}
+
+
+/* .btn_delete_single_notification svg{
+    width: 100%;
+    height: 100%;
+} */
+
+
+.notif{
+    /* display: flex;  */
+    /* gap: 10px;  */
+    text-decoration: none; 
+    /* color: #0b6bA6; */
+    /* color: blue; */
+}
+
+.notif:visited{
+    color: red;
+    color: #1D2B33;
+    
+    color: #551a8b;
+    color: #0b6ba5;
+
+    /* color: #515Ab8;
+    color: #515ffa;
+    color: #3942a8bd; */
+} 
+
+
+/* .notif:focus{
+    color: green;
+} */
+
+/* .notif:focus-visible{
+    color: #000;
+} */
+
+.categories{
+    flex-direction: row;
+    /* margin-top: 30px; */
+    margin-top: 10px;
+    margin-bottom: 20px;
+    padding-left: 0;
+}
+
+.categories a {
+    padding-left: 35px;
+    margin-right: 10px;
+    text-decoration: none;
+    color: #000;
+    padding: 5px 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.categories a.active {
+    background-color: #0b6ba5;
+    background-color: #007bff;
+    color: #fff;
+    border-color: #007bff;
+}
+
+
+.icones_for_all_notifs{
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+    cursor: pointer;
+}
+
+.icones_for_all_notifs.hide{
+    display: none;
+}

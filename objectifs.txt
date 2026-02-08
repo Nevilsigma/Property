@@ -1,0 +1,118 @@
+Je le fais en django !!
+
+1, c'est pour la location (payement de loyer)
+2, les payements peuvent être ponctuels ou récurrents hein !!
+
+C'est le locataire qui devra payer au propriétaire !!
+et, le payement doit se faire soit par MTN Mobile Money ou Airtel money
+
+
+Fonctionnalités typiques autour du paiement
+Génération automatique des quittances de loyer.
+Alertes de paiement en retard.
+Intégration avec la comptabilité (si appli pro).
+Historique des paiements.
+Possibilité de dépôt de garantie en ligne.
+
+
+Fonctionnalités bonus à ajouter dans ton app
+Historique des paiements.
+Téléchargement de quittances.
+Notifications (paiement réussi / échoué).
+Relances automatiques.
+Tableau de bord propriétaires / locataires.
+
+
+
+
+
+
+
+
+salut, dit moi un peu, c'est quoi un payement permanent ??
+
+
+Un paiement permanent (ou ordre de paiement permanent) est une instruction donnée par une personne à sa banque pour effectuer automatiquement un paiement régulier d’un montant fixe à un bénéficiaire donné, à des intervalles réguliers (par exemple, chaque mois).
+Exemple concret :
+Tu loues un appartement et tu dois payer 500 € de loyer chaque 1er du mois. Pour ne pas oublier, tu donnes un ordre permanent à ta banque : elle versera automatiquement les 500 € au propriétaire chaque 1er du mois, sans que tu aies besoin de t’en occuper à chaque fois.
+
+Caractéristiques principales :
+Montant fixe
+
+Fréquence régulière (mensuel, hebdomadaire, annuel, etc.)
+
+Bénéficiaire fixe
+
+Tu peux l’arrêter ou le modifier à tout moment
+
+🔄 À ne pas confondre avec :
+
+Le prélèvement automatique : c’est le bénéficiaire (ex : fournisseur d’électricité) qui déclenche le paiement.
+
+Le virement ponctuel : c’est un paiement unique, que tu fais manuellement.
+
+Tu veux que je t’aide à en mettre un en place ou que je t’explique selon ta banque ?
+
+
+
+Vous avez dit :
+Le virement ponctuel ?? C'est unique tu dis ?? Comment ça ?? C'est un peu comme si je paye du pain à la boutique ??
+
+ChatGPT a dit :
+Exactement, tu es sur la bonne voie ! 👍
+
+Le virement ponctuel, c’est :
+Un paiement unique que tu effectues manuellement depuis ton compte vers un autre compte, pour une seule fois. Une fois que c’est fait, ça ne se répète pas.
+
+🔍 Exemple simple :
+Tu dois rembourser 30 € à un ami qui t’a avancé de l’argent. Tu te connectes à ton application bancaire, tu fais un virement de 30 € sur son compte. C’est fait une seule fois, ça ne se répétera pas automatiquement.
+
+⚖️ Comparaison avec ton exemple :
+💶 Acheter du pain : oui, c’est un paiement ponctuel en espèces ou carte. Tu paies une fois et c’est fini.
+
+🏦 Virement ponctuel : même idée, sauf que c’est entre comptes bancaires.
+
+Récap rapide :
+Type de paiement	Automatique ?	Montant fixe ?	Répétitif ?	Exemples
+Virement ponctuel	❌ Non	✅ Oui	❌ Non	Rembourser un ami
+Paiement permanent	✅ Oui	✅ Oui	✅ Oui	Payer un loyer tous les mois
+Prélèvement automatique	✅ Oui	✅/❌ Variable	✅ Oui	Facture d'électricité, abonnement Netflix
+
+Tu veux que je te fasse un petit schéma pour bien voir la différence ?
+
+
+
+Vous avez dit :
+Ah d'accord, mais, dans le cas d'un loyer, imaginant qu'il y a deux types de payement, l'un où l'on doit payer le loyer chaque le 5 du mois par exemple, et, l'autre où l'on doit payer avant le 10 par exemple, peut importe le jour ??
+
+
+
+Comment appelle-t-on ces 2 types de payement ??
+
+ChatGPT a dit :
+Excellente question 👌 ! Tu mets le doigt sur une différence subtile mais importante dans la manière dont les paiements sont exigés.
+
+Voici les deux cas que tu décris, et comment on peut les appeler :
+
+🔹 1. Paiement à date fixe
+Exemple : "le loyer doit être payé chaque 5 du mois"
+
+🟢 On appelle ça un paiement à date fixe.
+📌 Tu dois payer le même jour chaque mois, peu importe le reste.
+💼 Très courant dans les baux de location, abonnements, assurances, etc.
+
+➡️ Idéal pour un ordre de paiement permanent.
+
+🔹 2. Paiement avant une échéance (date limite)
+Exemple : "le loyer doit être payé avant le 10 du mois"
+
+🟡 On appelle ça un paiement avant échéance ou paiement avec date limite.
+📌 Tu peux payer n’importe quand, mais au plus tard le 10.
+💡 Ça laisse plus de liberté au locataire, mais il faut être organisé pour ne pas oublier.
+
+➡️ Tu peux faire un virement ponctuel chaque mois (manuellement) ou programmer un ordre permanent pour, disons, le 5, afin d’être toujours dans les temps.
+
+🧾 Résumé rapide :
+Type de paiement	Quand payer ?	Nom courant
+Payer chaque 5 du mois	Jour précis	Paiement à date fixe
+Payer avant le 10 du mois	N’importe quand avant	Paiement avec date limite / avant échéance

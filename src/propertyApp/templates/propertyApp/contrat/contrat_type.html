@@ -1,0 +1,261 @@
+{% extends 'propertyApp/Home.html' %}
+{% load static %}
+
+{% block title %} Nouveau Contrat {% endblock %}
+
+{% block cards %} {% endblock %}
+{% block searchProperty %} {% endblock %}
+{% block loader %} {% endblock %}
+
+{% block header %}
+    <div class="text-accueil">
+        <h1>Nouveau Contrat</h1>
+        <p>Choisissez le type de contrat</p>
+    </div>
+{% endblock %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'propertyApp/css/font.css' %}">
+    <style>
+        /* body{
+            margin: 0px;
+            
+            height: 100vh;
+            background-color: #f9f9f9;
+            background-color: #dbdfe7;
+            font-size: 1.2em;
+        } */
+        .contrat_type_container{
+            width: 100%;
+            height: 100vh;
+            position: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .contrat_type_container-sub{
+            width: 90%;
+            max-width: 380px;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.9);
+        }
+
+
+        fieldset{
+            border: 1px solid #ccc;
+            border: 1px solid #0b6ba5;
+            border-color: #000;
+            padding: 20px;
+            border-radius: 10px;
+            height: 200px;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .form-group{
+            margin-bottom: 15px;
+        }
+
+        #id_contrat_type{
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+
+        input[type="radio"] {
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        input[type="radio"]:checked {
+            accent-color: #f00; /* Change the color of the checked radio button */
+            accent-color: #0b6ba5; 
+            accent-color: #007bff;
+        }
+
+        label{
+            font-size: 1.2em;
+        }
+
+        .error{
+            color: red;
+            margin-top: 10px;
+        }
+       
+        button{
+            padding: 7px 15px;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            align-self: flex-end;
+            
+            font-size: 17px;
+            font-weight: bold;
+            background-color: #007BFF;
+            background-color: #0b6ba5;
+        }
+ 
+        /* make your choice */
+        .make_your_choice{
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            z-index: 2;
+            
+            width: 550px;
+            height: 200px;
+
+            text-align: center;
+            border-radius: 10px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+
+            background-color: #fff;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .make_your_choice h2{
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            margin-top: 0;
+        }
+
+        .container_btns{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 50%;
+        }
+
+        .make_your_choice .container_btns a{
+            color: #fff;
+            font-weight: bold;
+            text-decoration: none;
+            align-content: center;
+            height: 40px;
+            width: 100px;
+            background-color: #f00;
+            border-radius: 8px;
+        }   
+
+
+
+        .make_your_choice .container_btns span{
+            color: #fff;
+            font-weight: bold;
+            text-decoration: none;
+            align-content: center;
+            height: 40px;
+            width: 100px;
+            background-color: #0b6ba5;
+            border-radius: 8px;
+
+            cursor: pointer;
+        }
+        /* zone sombre */
+        .zone_sombre{
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1;
+        }
+
+        .zone_sombre.closed {
+            display: none;
+        }
+    </style>
+{% endblock %}
+
+
+{% block content %}
+    <div class="contrat_type_container">
+        <div class="contrat_type_container-sub">
+            <h1 style="font-weight: 500; font-size: 19px;">
+                Contrat de la propriété 
+                <span style="color: #0b6ba5; text-transform: capitalize;">"{{ property.title }}"</span>
+            </h1>
+            
+            <div style="margin-top: 20px;">
+            <!-- <div> -->
+                <form method="post">
+                    <fieldset>
+                        <legend>{{ form.contrat_type.label_tag }}</legend>
+                        {% csrf_token %}
+                        
+                        <div class="form-group">
+                            {{ form.contrat_type }}
+                        </div>
+                        
+                        <button type="submit">Valider</button>
+                    </fieldset>
+                </form>
+            </div>
+        </div>
+
+        <!-- make your choice -->
+        <div class="make_your_choice">
+            <h2>
+                Voulez-vous ajouter un contrat à la propriété 
+                <span style="color: #0b6ba5; text-transform: capitalize;">"{{ property.title }}"</span>
+            </h2>
+            
+            <br>
+            
+            <div class="container_btns">
+                <a href="{% url 'propertyApp:Home' %}" style="display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 1.2em;">
+                    Non
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#fff"><path d="m336-280 144-144 144 144 56-56-144-144 144-144-56-56-144 144-144-144-56 56 144 144-144 144 56 56ZM200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Z"/></svg>
+                </a>
+
+                <span style="display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 1.2em;">
+                    Oui
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#fff"><path d="m424-312 282-282-56-56-226 226-114-114-56 56 170 170ZM200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Z"/></svg>
+                </span>
+            </div>
+        </div>
+
+        <!-- zone sombre -->
+        <div class="zone_sombre "></div>
+    </div>
+{% endblock %}
+
+
+
+
+{% block js %}
+    <script>
+        const makeYourChoice = document.querySelector('.make_your_choice');
+        const zoneSombre = document.querySelector('.zone_sombre');
+        const span = document.querySelector('.container_btns span');
+
+        // Afficher la boîte de dialogue au chargement de la page
+        window.onload = function() {
+            makeYourChoice.style.display = 'flex';
+            // zoneSombre.classList.remove('closed');
+        };
+
+        // Fermer la boîte de dialogue et la zone sombre au clic sur le span
+        span.addEventListener('click', function() {
+            makeYourChoice.style.display = 'none';
+            zoneSombre.classList.add('closed');
+        });
+    </script>
+{% endblock %}
+
+
+<!-- <a href="https://designsystem.axa.com/docs/v1.0/forms/radio-buttons/">lien important sur les boutons radio</a> -->

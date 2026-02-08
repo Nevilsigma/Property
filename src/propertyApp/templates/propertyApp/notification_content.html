@@ -1,0 +1,241 @@
+{% extends 'propertyApp/Home.html' %}
+{% load static %}
+
+{% block title %} Notifications {% endblock %}
+
+{% block cards %} {% endblock %}
+{% block searchProperty %} {% endblock %}
+{% block loader %} {% endblock %}
+
+{% block header %}
+    <div class="text-accueil">
+        <h1>Notification </h1>
+        {% if notifications %}
+            <span>de la propriété {{ property.title }}</span>
+        {% endif %}
+    </div>
+{% endblock %}
+
+{% block special_btn %}
+    <a href="{% url 'propertyApp:Home'%}" class="add-new-home-btn">Page d'Accueil</a>
+{% endblock %}
+
+{% block css %}
+    <style>
+        *{
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+        }
+
+        .notification_history{
+            width: 100%;
+            height: 100%;
+            position: fixed;
+            padding: 15px 20px 10px 20px;
+        }
+
+        .notification_history_sub{
+            width: 96%;
+            /* outline: solid; */
+            height: 90%;
+            /* background-color: red; */
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 20px;
+        }
+
+        /* Le block qui contient l'historique des notifications */
+        .history{
+            width: 300px;
+            height: 300px;
+            overflow-y: scroll;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+
+
+
+        /* Le block qui contient les informations de la propriété */
+        .property{
+            width: 97%;
+            height: 98%;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+
+
+            /* display: flex; */
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .property_info_sub{
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            padding-top: 20px;
+        }
+
+        .property_info_sub strong{
+            color: #0b6ba5;
+            font-size: 1em;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .property_info_sub section{
+            padding-right: 5px;
+        }
+
+        .property_info_sub section p{
+            font-size: 1em;
+            color: #4d4d4d;
+            color: #000;
+            line-height: 20px;
+            text-transform: capitalize;
+        }
+
+        .property_info_sub section:nth-last-child(1) p{
+            text-transform: none;
+            padding-right: 20px;
+            border: solid 1px #000;
+        }
+
+        .property_imgages{
+            width: 100%;
+            height: 100%;
+            /* display: ruby-base-container; */
+            display: grid;
+            grid-template-columns: 230px 230px;
+            gap: 10px;
+        }
+
+        img {
+            width: 230px;
+            height: 250px;
+            object-fit: cover;
+        }
+    </style>
+{% endblock %}
+
+
+{% block content %}
+    <section class="notification_history">
+        <div class="notification_history_sub">
+            <!-- Le block qui contient l'historique des notifications-->
+            <section class="history">
+                <h2>Historique</h2>
+
+                {% for notification in notifications %}
+                    {% if notification.user == request.user %}
+                        <div>
+                            <p>Vous avez {{ notification.message }} le </p>
+                            <p>{{ notification.created_at|date }} à {{ notification.created_at|date:"H:i" }}</span>
+                        </div>
+                    {% else %}
+                        <div>
+                            <p>L'utilisateur {{ notification.user }} a {{ notification.message }} le </p>
+                            <p>{{ notification.created_at|date }} à {{ notification.created_at|date:"H:i" }}</span>
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </section>
+
+
+            <!-- Le block qui contient les informations sur la propriété -->
+            <section class="property">
+                <!-- Les informations de la propriété -->
+                <div class="property_info">
+                    <h2>Informations sur la propriété</h2>
+                    <div class="property_info_sub">
+                        <strong style="font-size: 1.1em;">{{ property.title|upper }}</strong>
+
+                        <!-- La ref -->
+                        <section>
+                            <p><strong>ref :</strong> {{ property.ref }}</p>
+                        </section>
+
+                        <!-- Statut -->
+                        {% if property.etat == "disponible" %}
+                            <section>
+                                <p><strong>statut :</strong>{{ property.statut  }}</p>
+                            </section>
+                        {% endif %}
+
+                        <!-- Etat de la propriété -->
+                        <section>
+                            <p><strong>etat de la propriété :</strong> {{ property.etat }} </p>
+                        </section>
+
+
+                        {% if property.etat == "en location" %}
+                            <section>
+                                <p> <strong>Louer par :</strong> {{ property.client }}</p>
+                            </section>
+                        {% elif property.etat == "vendu" %}
+                            <section>
+                                <p><strong>Vendu à </strong> : {{ property.client }}</p>
+                            </section>
+                        {% endif %}
+
+                        <!-- Type de propriété  -->
+                        <section>
+                            <p><strong>type de propriété</strong> : {{ property.property_type }}</p>
+                        </section>
+
+                        <!-- Prix -->
+                        <section>
+                           
+                            <p><strong>Prix :</strong> {{ property.price }} FCFA</p>
+                        </section>
+
+                        <!-- Superficie -->
+                        <section>
+                            
+                            <p><strong>Superficie :</strong> {{ property.superficie }} <span style="text-transform: lowercase;">m²</span></p>
+                        </section>
+
+                        <!-- Adresse -->
+                        <section>
+                            
+                            <p><strong>adresse : </strong> {{ property.adresse }}</p>
+                        </section>
+
+                        <!-- Description -->
+                        <section>
+                            <strong>description</strong>
+                            <p style="height: 160px; line-height: 25px; overflow-y: scroll;">{{ property.description }}</p>
+                        </section>                        
+                    </div>
+                </div>
+
+
+                <!-- Les images de la propriété -->
+                <div class="property_imgages">
+                    <div class="image">
+                        {% if property.image %}
+                            <img src="{{ property.image.url }}" alt="">
+                        {% endif %}
+                    </div>
+                    <div class="image">
+                        {% if property.image2 %}
+                            <img src="{{ property.image2.url }}" alt="">
+                        {% endif %}
+                    </div>
+                    <div class="image">
+                        {% if property.image3 %}
+                            <img src="{{ property.image3.url }}" alt="">
+                        {% endif %} 
+                    </div>
+                    <div class="image">
+                        {% if property.image4 %}
+                        <img src="{{ property.image4.url }}" alt="">
+                    {% endif %}
+                    </div>                
+                </div>
+            </section>
+        </div>
+    </section>
+{% endblock %}

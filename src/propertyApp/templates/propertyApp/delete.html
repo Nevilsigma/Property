@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Confirm Deletion</title>
+</head>
+<body>
+    <h1>Confirmer la suprression</h1>
+    <p>Êtes-vous sûr(e) de vouloir supprimer la propriété: "{{ property.title }}"?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Oui, je le veux</button>
+        <a href="{% url 'propertyApp:Home' %}">
+            <button style="background-color: red; color: #fff;">Non, annuler</button>
+        </a>
+    </form>
+</body>
+</html>

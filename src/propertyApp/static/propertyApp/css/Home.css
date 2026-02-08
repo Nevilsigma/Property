@@ -1,0 +1,712 @@
+.property-list-content{
+    padding-left: 20px;
+    padding-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+
+    place-items: center;
+}
+
+
+.property-item{
+    width: 230px;
+    padding-bottom: 20px;
+}
+
+.property-item-content-1{
+    height: 200px;
+    position: relative;
+}
+
+
+/* Le triangle du statut ou de l'état de la maison */
+
+.statut-block{
+    position: absolute;
+    top: 0;
+    right: 0;
+
+    border-bottom : 110px solid  transparent;
+    border-left: 0 transparent solid;
+    padding-right: 10px;
+    z-index: 1;
+}
+/* Si le statut est disponible */
+.statut-block.disponible{
+    border-right : 140px solid #0f0;
+    border-top-right-radius: 15px;
+}
+
+
+/* Si le statut est vendu */
+.statut-block.vendu{
+    border-right : 130px solid #f00; 
+    border-bottom : 110px solid  transparent;
+    border-top-right-radius: 15px;
+}
+
+
+
+/* Si le statut est en location */
+.statut-block.en-location{
+    border-right : 150px solid #f00;
+    border-bottom : 110px solid  transparent;
+    font-size: 14px;
+    border-top-right-radius: 15px;
+}
+
+
+.statut-text{
+    position: absolute;
+    right: 0px;
+    top: 0;
+    z-index: 2;
+    font-size: 1em;
+    font-weight: 600;
+    padding-top: 15px;
+    padding-left: 55px;
+    padding-right: 10px;
+    padding-bottom: 40px;
+    rotate: 35deg;
+}
+
+.statut-text.en-location{
+    padding-left: 50px;
+    /* border: solid; */
+    /* padding-top: 0px; */
+    padding-right: 5px;
+    /* padding-bottom: 30px;*/
+}
+
+
+
+/* La zone d'assombrissement de la card */
+.opacity-of-picture{
+    position: absolute; 
+    top: 0; left: 0; 
+    bottom: 0; right: 0; 
+    background-color: rgba(0, 0, 0, 0.6);
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+}
+
+.picture{
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    width: 100%;
+    height: 100%;
+}
+
+.price-of-card{
+    position: absolute;
+    bottom: 5px;
+    left: 10px;
+    color: #fff;
+    font-weight: 900;
+    font-size: 1.3em;
+}
+
+
+.property-item-content-2{
+    height: 220px;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+    box-shadow: 0 5px 5px black;
+    padding: 15px 15px 5px 15px;
+    position: relative;
+}
+
+.property-item-content-2 div{
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.property-item-content-2 section p{
+    margin-bottom: 5px;
+    font-size: 1em;
+}
+
+.property-item-content-2 section p.title{
+    color: #0b6ba5;
+    /* color: #da0104; */
+    font-size: 1.3em;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.property-item-content-2 section p span{
+    color: #0b6ba5;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+
+
+
+/*  */
+.property-item-content-2 .property-icon{
+    width: 85%;
+    
+
+    display: flex;
+    justify-content: space-between;
+    position: absolute;
+    bottom: 10px;
+    right: 20px;
+}
+
+.property-item-content-2 .property-icon section{
+    display: flex;
+}
+
+.property-icon a{
+    display: flex;
+    justify-content: center;
+    width: 25px;
+    height: 25px;
+    /* border: solid; */
+    border-radius: 50px;
+    padding: 3px;
+}
+
+.property-icon a:hover{
+    cursor: pointer;
+    transform: scale(1.5);
+    transition: 200ms all linear;
+}
+
+.property-icon a svg{
+    fill: #0b6ba5;
+    width: 100%;
+    height: 100%;
+}
+
+
+
+
+
+
+/* No property availables */
+.nothing-is-available{
+   /* background-color: red; */
+    width: calc(100vw - 150px);
+    height: 35vh;
+    font-size: 45px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+
+
+
+.opacity-of-container{
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0; 
+    right: 0;
+    /* height: 100%; */
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 0;
+    display: none;
+}
+
+
+
+/* Le modal de supression */
+.modal-delete{
+    width: 300px;
+    transition: all 0.3s ease-in-out;
+
+    position: fixed;
+    top: 30%;
+    left: 40%;
+    right: 0;
+    bottom: 50%;
+    
+    display: flex;
+    flex-direction: column;
+    z-index: -10;
+    opacity: 0;
+}
+
+.modal-delete section{
+    box-shadow: 0 0px 0px 3px #dfdfdf93;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+}
+
+
+.modal-icon{
+    text-align: center;
+    background-color: #0b6ba5;
+    padding: 10px;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+}
+
+.modal-text{
+    background: white;
+    /* padding: 10px 20px; */
+    height: 215px;
+}
+
+.modal-text .warning{
+    text-align: center;
+    display: block;
+    padding-top: 20px;
+    font-size: 20px;
+    text-transform: uppercase;
+    color: #0b6ba5;
+    margin-bottom: 10px;
+}
+
+
+.modal-text p{
+    padding: 15px 10px;
+}
+
+.modal-text form{
+    margin-top: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+
+
+.modal-text form .yes-delete{
+    background: #0b6ba5;
+    border-radius: 4px;
+    border: none;
+    color: white;
+    cursor: pointer;
+
+    padding: 8px 15px;
+    text-align: center;
+    align-content: center;
+    text-decoration: none;
+    font-weight: 600;
+}
+.modal-text form .yes-delete:hover{
+    cursor: pointer;
+}
+
+
+.modal-text form .cancel{
+    border: none;
+    background: #fff;
+    background-color: #dbdfe7;
+    border-radius: 4px;
+    padding: 6px 15px;
+    text-decoration: none;
+    color: #000;
+    font-size: 14px;
+    outline: solid black 1px;
+    font-weight: 600;
+}
+
+
+
+
+/* Le modal des détail */
+.modal{
+    position: fixed;
+    top: 5%;
+
+
+    /* position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); */
+
+    width: 1060px;
+    /* height: 600px; */
+    background-color: #fff;
+    transition: all 0.3s ease-in-out;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-radius: 10px;
+    z-index: -1000;
+    opacity: -1000;
+    padding-bottom: 15px;
+}
+
+
+/* l'icone qui ferme le modal */
+.modal .close-modal-info-icon{
+    display: flex;
+    align-items: center;
+    justify-content: right;
+    height: 8%;
+    padding-right: 20px;
+    padding-top: 10px;
+    z-index: -1000;
+}
+
+.close-modal-info-icon svg:hover{
+    transform: scale(1.1);
+    cursor: pointer;
+    transition: 200ms all linear;
+}
+
+.close-modal-info-icon svg{
+    fill: #0b6ba5;
+    height: 24px;
+    width: 24px;
+}
+
+
+
+/* Les détails */
+.modal .modal-info{
+    width: 100%;
+    height: 10%;
+    display: grid;
+    padding-left: 20px;
+    grid-template-columns: 500px 1fr;
+}
+
+.infos-text strong{
+    color: #0b6ba5;
+    font-weight: 900;
+}
+
+.infos-text .property-icon{
+    display: flex;
+    margin: 5px 0;
+}
+
+.infos-text .value{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.infos-text .value section{
+    padding-right: 5px;
+}
+
+.infos-text div h2{
+    color: #0b6ba5;
+    font-size: 0.9em;
+    text-transform: uppercase;
+}
+
+.infos-text div p{
+    font-size: 1em;
+    color: #4d4d4d;
+    color: #000;
+    line-height: 20px;
+}
+
+.modal .modal-info .images-container{
+    height: 100%;
+}
+
+.image{
+    width: 260px;
+    height: 260px;
+}
+
+
+/* Le bouton qui permet de réinitialiser la recherche qui se trouve dans le template : search_house_list */
+.reset_search{
+    margin: 20px 0 20px 35px;
+}
+
+.reset_search span{
+    /* background: #0b6ba5;
+    color: white;
+    */
+
+
+    /* 
+    border: solid 2px #0b6ba5; 
+    padding: 6px 13px;
+    color: #0b6ba5;
+    */
+
+    text-align: center;
+    align-content: center;
+    text-decoration: none;
+    font-weight: normal;
+
+
+    
+    font-size: 15px;
+    color: #fff;
+    padding: 8px 17px;
+    border-radius: 4px;    
+    background-color: white;
+    background-color: #6c757d;
+}
+
+
+/* Pour les écrans ayants moins de 600px */
+@media screen and (max-width: 599px){
+    .second-container .header{
+        height: 3%;
+    }
+
+    .property-list-content{
+        grid-template-columns: 1fr;
+    }
+
+    .search-content{
+        display: block;
+    }
+
+    /* .search-content section:nth-child(1){
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .search-content section:nth-child(2){
+        display: grid;
+        grid-template-columns: 1fr;
+    } */
+}
+
+
+/* Pour les écrans de minimum 600px*/
+@media (min-width: 600px) and (max-width: 699px){
+    .property-list-content{
+        grid-template-columns: 1fr 1fr;
+        /* padding-left: 0; */
+    }
+
+    .second-container .header{
+        height: 6%;
+    }
+
+    .search-content{
+        flex-wrap: wrap;
+    }
+
+    .second-container .header .nav{
+        padding-left: 0;
+    }
+
+    .search-content section:nth-child(2){
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+    
+    .add-new-home-btn{
+        display: none;
+    }
+    .add-new-home-btn2{
+        display: block;
+    }
+
+    .cards{
+        flex-wrap: wrap;
+        padding-left: 5px;
+        padding-top: 30px;
+    }
+
+
+    .modal{
+        width: 600px;
+        position: absolute;
+        top: 3%;
+        left: -70px;
+    }
+    
+    .modal .modal-info{
+        justify-content: center;
+        grid-template-columns: none;
+        padding-left: 40px;
+        gap: 20px;
+    }
+
+    .modal .close-modal-info-icon{
+        padding-top: 20px;
+    }
+
+    .second-container .header{
+        height: 5%;
+        /* width: 87vw; */
+
+    }
+
+    /* .search-form{
+        padding-left: 20px;
+    } */
+}
+
+@media (min-width: 600px) and (max-width: 699px){
+    .modal{
+        left: -30px;
+    }
+}
+
+
+/* Pour les écrans de minimum 700px */
+@media screen and (min-width: 700px) and (max-width: 799px){
+    .second-container .header{
+        width: 90vw;
+    }
+    .modal{
+        left: 0;
+    }
+}
+ 
+            
+
+/* Pour les écrans de minimum 800px */
+@media screen and (min-width: 800px) {
+    .add-new-home-btn{
+        display: flex;
+    }
+
+    .search-content section:nth-child(2){
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 10px;
+    }
+}
+
+/* Pour les écrans de minimum 900px */
+@media screen and (min-width: 900px) {
+    .property-list-content{
+        grid-template-columns: repeat(3, 1fr);
+        padding-left: 15px;
+    }
+    
+    .property-item{
+        width: 250px;
+    }
+    
+    .second-container .header{
+        height: 7%;
+    }
+    
+    .search-content{
+        flex-wrap: wrap;
+    }
+    
+    .cards{
+        flex-wrap: wrap;
+    }
+}
+
+
+@media screen and (min-width: 975px){
+    .second-container .header{
+        width: 95vw;
+    }
+
+    /* .search-content section{
+        align-items: start;
+    } */
+
+    /* .modal{
+        width: 800px;
+        position: absolute;
+    } */
+
+    /* .modal .modal-info{
+        grid-template-columns: 1fr 1fr;
+    } */
+}
+
+
+@media (min-width: 975px) and (max-width: 1199px) {
+    .second-container .header, .content-header{
+        padding-left: 40px;
+    }
+
+    .cards{
+        padding-left: 50px;
+    }
+
+    .property-list-content{
+        padding-left: 50px;
+    }
+}
+
+
+/* Pour les écrans de minimum 1200px */
+@media screen and (min-width: 1200px) {
+    .second-container .header{
+        width: calc(100vw - 85px);
+    }
+
+
+    .property-list-content{
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .cards{
+        flex-wrap: wrap;
+    }
+
+    .modal{
+        width: 1053px;
+        position: fixed;
+    }
+
+    .modal .modal-info{
+        display: grid;
+        grid-template-columns: 465px 1fr;
+        padding-left: 20px;
+    }
+
+}
+
+
+/* Pour les écrans de minimum 1300px */
+@media screen and (min-width: 1300px) {
+    .property-list-content{
+        grid-template-columns: repeat(5, 1fr);
+    }
+
+    .property-item{
+        width: 230px;
+    }
+
+    .second-container .header{
+        height: 10vh;
+    }
+
+    .cards{
+        padding-top: 10px;
+    }
+}
+
+
+/* Pour les écrans de minimum 1600px */
+@media screen and (min-width: 1600px){
+    .property-item{
+        width: 250px;
+    }
+}
+
+
+/* Pour les écrans de minimum 1700px */
+@media screen and (min-width: 1700px){
+    .property-list-content{
+        grid-template-columns: repeat(6, 1fr);
+    }
+
+    .property-item{
+        width: 230px;
+    }
+}
+
+
+/* Pour les écrans de minimum 1900px */
+@media screen and (min-width: 1900px){
+    .property-item{
+        width: 250px;
+    }
+}
+
+

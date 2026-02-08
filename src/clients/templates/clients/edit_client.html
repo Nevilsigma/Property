@@ -1,0 +1,249 @@
+{% extends 'propertyApp/addPro.html' %}
+{% load static %}
+
+
+{% block title %} Modifier le locataire {% endblock %}
+
+
+
+{% block header %}
+    <div class="text-accueil">
+        <h1>Modification</h1>
+        <p>Modifier un locataire</p>
+    </div>
+{% endblock %}
+
+
+{% block special_btn %}
+    <a href="{% url 'propertyApp:Home'%}" class="add-new-home-btn">Page d'Accueil</a>
+{% endblock %}
+
+
+
+
+
+{% block css %} 
+    <link rel="stylesheet" href="{% static 'clients/css/add_client.css' %}">
+    <link rel="stylesheet" href="{% static 'clients/css/edit_client.css' %}">
+    <link rel="stylesheet" href="{% static 'propertyApp/css/font.css' %}"> 
+
+    <style>
+        #id_full_name, #id_nationality, #id_job {
+            text-transform: capitalize;
+        }
+    </style>
+{% endblock %}
+
+
+{% block content %}
+    <div class="container-form" style="display: flex; height: 100%; width: 100%;">
+        <!-- Les messages -->
+        {% for message in messages %}
+            <div style="padding: 50px; width: 100%; background-color: #efe; margin-bottom: 30px;">
+                <p style="font-size: 1.2rem;">
+                    {{ message }}
+                </p>
+            </div>
+        {% endfor %}
+
+        <!-- Le formulaire -->
+        <form method="post" enctype="multipart/form-data" action="">
+            <div class="form">
+                <div class="form-content">
+                    <section class="form__section">
+                        <!-- Full name  ||  Nationalité || Genre -->
+                            <!-- Le full name -->
+                            <div>
+                                <label for="id_full_name">Nom (s) et prénom (s)</label><br>
+                                {{ form.full_name }} 
+                            </div>
+    
+                            <!-- La nationalité -->
+                            <div>
+                                <label for="id_nationality">Nationalité</label><br>
+                                {{ form.nationality }} 
+                            </div>
+
+                            <!-- Le genre -->
+                            <div>
+                                <label for="id_gender">Genre</label><br>
+                                {{ form.gender }} 
+                            </div>
+                        <!-- <div class="form__div" style="display: flex;">
+                        </div> -->
+
+
+                        <!-- Statut social  ||  Nationalité || Genre -->
+                            <!-- Le Statut social -->
+                            <div>
+                                <label for="id_marital_status">Statut social</label><br>
+                                {{ form.marital_status }} 
+                            </div>
+    
+                            <!-- Le nombre d'enfants -->
+                            <div>
+                                <label for="id_children">Nombre d'enfants</label><br>
+                                {{ form.children }} 
+                            </div>
+
+                            <!-- Le Job -->
+                            <div>
+                                <label for="id_job">Job</label><br>
+                                {{ form.job }} 
+                            </div>
+                        <!-- <div class="form__div" style="display: flex;">
+                        </div> -->
+
+                        <!-- Statut client  ||  Téléphone || Contract -->
+                            <!-- Le Statut du client -->
+                            <div>
+                                <label for="id_client_status">Statut Client</label><br>
+                                {{ form.client_status }} 
+                            </div>
+    
+                            <!-- Le Numéro de téléphone -->
+                            <div>
+                                <label for="id_tel">Téléphone</label><br>
+                                {{ form.tel }} 
+                            </div>
+
+                            <!-- Le Contract -->
+                            <div>
+                                <label for="id_contract_image">Contract</label><br>
+                                {{ form.contract_image }} 
+                            </div>
+                        <!-- <div class="form__div" style="display: flex;">
+                        </div> -->
+
+
+                        <!-- Date d'achat de la propriété  ||  Date de début de la location || Date de fin de la location -->
+                        <div class="form__div" style="display: flex;">
+                            <!-- La Date d'achat de la propriété -->
+                            <!-- <div>
+                                <label for="id_purchase_date">Date d'achat de la propriété</label><br>
+                                {{ form.purchase_date }} 
+
+                                {% for error in form.purchase_date.errors %}
+                                    <span style="font-size: 15px; color: red;">{{error}}</span>
+                                {% endfor %}
+                            </div> -->
+    
+                            <!-- La Date de début de la location -->
+                            <!-- <div>
+                                <label for="id_start_date">Date de début de la location</label><br>
+                                {{ form.start_date }} 
+
+                                {% for error in form.start_date.errors %}
+                                    <span style="font-size: 15px; color: red;">{{error}}</span>
+                                {% endfor %}
+                            </div> -->
+
+                            <!-- Lea Date de fin de la location -->
+                            <!-- <div>
+                                <label for="id_end_date">Date de fin de la location</label><br>
+                                {{ form.end_date }} 
+
+                                {% for error in form.end_date.errors %}
+                                    <span style="font-size: 15px; color: red;">{{error}}</span>
+                                {% endfor %}
+                            </div> -->
+                        </div>
+                    </section>
+
+                    <!-- Image -->
+                    <section>
+                        <div class="form__section">
+                            <div>
+                                <label for="id_image">Insérer votre profil</label><br>
+                            
+                                <div class="insertion" id="insert_1">
+
+                                    {% if client.client_picture %}
+                                        <img src="{{ client.client_picture.url }}" id="profile-pic" alt="">
+                                    {% else %}
+                                        
+                                    {% endif %}
+                                    
+                                    <input type="file" name="client_picture" accept="image/*" id="id_client_picture">
+                                
+                                    <!-- Le checkbox de suppression d'image -->
+                                    <div class="clear-img">
+                                        <input type="checkbox" name="client_picture-clear" hidden id="client_picture-clear_id">
+                                        
+                                        <label for="client_picture-clear_id" title="supprimer l'image">
+                                            <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000"><path d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"/></svg>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+
+                    <!-- {% for error in form.errors %}
+                        <p>
+                            <small style="color: rgb(220 38 38)">{{error}}</small>
+                        </p>
+                    {% endfor %} -->
+                </div>
+
+                <!-- Les boutons -->
+                {% csrf_token %}
+                <div class="btns">
+                    <button class="main_content__create_btn save">sauvegarder</button>
+                    <button class="main_content__create_btn">sauvegarder et ajouter un autre utilisateur</button>
+                    <a href="{% url 'propertyApp:Home' %}" class="main_content__create_btn">Annuler</a>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        let inputFile = document.querySelector("#id_client_picture");
+        let profilePic = document.getElementById("profile-pic");
+
+        const clearImage = document.querySelector(".clear-img label")
+        const clearImageContainer = document.querySelector(".clear-img")
+
+        inputFile.onchange = function(){
+            profilePic.src = URL.createObjectURL(inputFile.files[0])
+            document.querySelector('#insert_1').style.border = 'solid 2px black'
+        }
+
+
+        /* Si on clique sur l'icone, il change la couleur afin de confirmer 
+            que la suppression est en cours ou pas
+        */
+        clearImage.addEventListener('click', (e)=>{
+            clearImageContainer.classList.toggle('is-clicked')
+            console.log("ça marche")
+        })
+    </script>
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Ça marche, mais, hélas, ça m'aide pas avec le design que je veux -->
+<!-- {% for field in form %}
+    <div style="display: flex; flex-direction: column; width: 300px; height: 50px;">
+        <label for="">{{ field.label }}</label>
+        {{ field }}
+    </div>
+{% endfor %} -->
